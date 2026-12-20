@@ -10,11 +10,11 @@
       <body>
         <header class="site-header">
   <a href="index.html" class="logo">[Shop name]</a>
-  <nav aria-label="Main">
+  <nav>
     <a href="index.html">Products</a>
     <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
     <a href="orders.html">My orders</a>
-    <span id="auth-area" class="auth-area"></span>
+    <!-- TODO: show "Log in" or "Hi, name · Log out" depending on auth.isLoggedIn() -->
   </nav>
 </header>
         <main class="container">
@@ -27,7 +27,6 @@
         <script src="../shared/js/config.js"></script>
         <script src="../shared/js/api.js"></script>
         <script src="../shared/js/ui.js"></script>
-        <script src="js/layout.js"></script>
         <script src="js/product.js"></script>
       </body>
       </html>

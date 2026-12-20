@@ -39,25 +39,3 @@ label { display: block; font-weight: 600; margin-bottom: 4px; }
 .message--info { background: #e8eefc; }
 .message--error { background: #fbe9e7; color: var(--color-danger); }
 .message--success { background: #e6f4ec; color: var(--color-success); }
-
-/* ---- Shared components (agreed class names, used by shop AND admin) ---- */
-:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
-.muted { color: var(--color-muted); }
-.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space); }
-.btn--small { padding: 4px 10px; font-size: .9rem; }
-.btn--block { display: block; width: 100%; }
-.btn:disabled { cursor: not-allowed; }
-.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary); text-decoration: underline; cursor: pointer; }
-.link-button:disabled { opacity: .6; cursor: wait; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.empty-state { list-style: none; text-align: center; padding: calc(var(--space) * 2); background: var(--color-surface);
-               border: 1px dashed var(--color-border); border-radius: var(--radius); }
-
-/* Order status badges: .badge.badge--pending | paid | shipped | delivered | cancelled */
-.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
-         text-transform: capitalize; background: #eceae4; color: var(--color-text); }
-.badge--pending   { background: #fff4d6; color: #7a5300; }
-.badge--paid      { background: #e8eefc; color: #1f3fa8; }
-.badge--shipped   { background: #e9e4fb; color: #4b2fa0; }
-.badge--delivered { background: #e6f4ec; color: var(--color-success); }
-.badge--cancelled { background: #fbe9e7; color: var(--color-danger); }

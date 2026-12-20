@@ -1,20 +1,24 @@
 // MODULE S2 · Accounts  ·  Owner: Shaima
-// Create account: POST /auth/register → logged in right away → back to where the user came from
+// Create account
 
+// Pattern copied from login.js:
+// preventDefault → setLoading(true) → await api(…) → success: save + redirect → error: show errors → setLoading(false)
+
+// Step 2: the elements we need
 const form = $("#register-form");
 const message = $("#message");
-const next = safeNext(); // from layout.js
 
-$("#login-link").href = "login.html?next=" + encodeURIComponent(next);
-
+// Step 3: run this when the form is submitted (button click OR Enter key)
 form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+  event.preventDefault(); // stop the browser from reloading the page
+
   const button = $("button[type=submit]", form);
-  showFieldErrors(form);
-  showMessage(message, "");
-  setLoading(button, true, "Creating account…");
+  showFieldErrors(form);           // clear old errors under the fields
+  showMessage(message, "");        // clear (and hide) the old message
+  setLoading(button, true, "Creating account…"); // disable the button while we wait
 
   try {
+    // Step 4: POST /auth/register → the API answers 201 { user, token }
     const { user, token } = await api("/auth/register", {
       method: "POST",
       body: {
@@ -24,12 +28,15 @@ form.addEventListener("submit", async (event) => {
         password_confirmation: $("#password_confirmation").value,
       },
     });
-    auth.save({ user, token }); // the API returns a token: the user is logged in now
-    location.href = next;
+
+    // Step 5: success → the API gave us a token, so the user is logged in now
+    auth.save({ user, token }); // keep the login in localStorage
+    location.href = "index.html"; // go to the products page
   } catch (error) {
-    // 422 → e.g. "The email has already been taken." under the email field
-    showFieldErrors(form, error.errors);
-    showMessage(message, error.status === 422 ? "Please fix the errors below." : error.message, "error");
-    setLoading(button, false);
+    // Step 6: error
+    // 422 → error.errors = { email: ["The email has already been taken."], ... }
+    showFieldErrors(form, error.errors); // each message goes under its own field
+    showMessage(message, error.message, "error"); // one sentence at the top
+    setLoading(button, false); // enable the button again so the user can retry
   }
 });
