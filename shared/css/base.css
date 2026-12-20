@@ -39,3 +39,9 @@ label { display: block; font-weight: 600; margin-bottom: 4px; }
 .message--info { background: #e8eefc; }
 .message--error { background: #fbe9e7; color: var(--color-danger); }
 .message--success { background: #e6f4ec; color: var(--color-success); }
+
+/* A <button> that looks like a link (e.g. "Log out" in the header) */
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary);
+               text-decoration: underline; cursor: pointer; }
+.link-button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }

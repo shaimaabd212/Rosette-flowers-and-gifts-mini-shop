@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/shop.css">
 </head>
 <body>
+  <!-- Same header on every shop page -->
 
   <main class="container">
     <h1>Create account</h1>
@@ -46,10 +47,11 @@
     <p>Already have an account? <a href="login.html">Log in</a></p>
   </main>
 
-  <!-- Order matters: config → api → ui → this page's script -->
+  <!-- Order matters: config → api → ui → header → this page's script -->
   <script src="../shared/js/config.js"></script>
   <script src="../shared/js/api.js"></script>
   <script src="../shared/js/ui.js"></script>
+  <script src="js/header.js"></script>
   <script src="js/register.js"></script>
 </body>
 </html>
