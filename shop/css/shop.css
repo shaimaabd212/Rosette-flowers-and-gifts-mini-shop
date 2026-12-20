@@ -1,0 +1,80 @@
+/* Customer shop styles. Make it look like YOUR brand.
+   Sections are split by module so teammates edit different parts of this file. */
+
+/* ===================== M0 · Header & layout ===================== */
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+               padding: 12px 24px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.site-header .logo { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--color-text); }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.site-header nav a[aria-current="page"] { font-weight: 700; }
+
+/* ===================== S1 · Catalogue ===================== */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space); }
+.filters input { flex: 1 1 220px; width: auto; }
+.filters select { width: auto; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space); }
+/* TODO (S1): .product-card, .product-detail, pagination */
+
+/* ===================== S2 · Accounts ===================== */
+.auth-area { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.auth-area__name { font-weight: 600; }
+.auth-card { max-width: 420px; margin: 24px auto; background: var(--color-surface); border: 1px solid var(--color-border);
+             border-radius: var(--radius); padding: calc(var(--space) * 1.5); }
+.auth-card h1 { margin-top: 0; }
+.password-field { display: flex; gap: 8px; }
+.password-field input { flex: 1; min-width: 0; }
+.password-field .btn { flex: 0 0 auto; min-width: 4.5rem; }
+
+/* ===================== S3 · Cart ===================== */
+.cart-list { list-style: none; margin: 0 0 var(--space); padding: 0; display: grid; gap: 12px; }
+.cart-item { display: grid; grid-template-columns: 96px 1fr auto auto auto; align-items: center; gap: 12px 16px;
+             background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 12px; }
+.cart-item.is-busy { opacity: .6; }
+.cart-item__image { width: 96px; height: 64px; object-fit: cover; border-radius: 6px; background: var(--color-border); }
+.cart-item__name { font-weight: 600; }
+.cart-item__info p { margin: 4px 0 0; }
+.cart-item__subtotal { margin: 0; font-weight: 700; min-width: 7rem; text-align: right; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+.qty__btn { width: 40px; height: 40px; border: 0; background: var(--color-bg); font: inherit; font-size: 1.2rem; cursor: pointer; }
+.qty__btn:disabled { opacity: .4; cursor: not-allowed; }
+.qty__value { min-width: 2.5rem; text-align: center; font-weight: 600; }
+.cart-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cart-total { margin: 0; font-size: 1.2rem; }
+
+.add-to-cart { margin-top: var(--space); }
+.add-to-cart__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.add-to-cart__form .field { margin: 0; flex: 0 1 180px; }
+
+/* ===================== S4 · Checkout & orders ===================== */
+.checkout { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space); align-items: start; }
+.checkout h2 { margin-top: 0; }
+.summary-table tfoot th, .summary-table tfoot td { border-bottom: 0; font-size: 1.1rem; }
+.summary-table td:last-child, .summary-table tfoot td { text-align: right; }
+
+.order-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.order-card { padding: 0; overflow: hidden; }
+.order-card--new { border-color: var(--color-success); }
+.order-card__toggle { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: var(--space);
+                      background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.order-card__toggle:hover { background: var(--color-bg); }
+.order-card__total { margin-left: auto; }
+.order-card__chevron { transition: transform .2s; }
+.order-card__toggle[aria-expanded="true"] .order-card__chevron { transform: rotate(180deg); }
+.order-card__items { padding: 0 var(--space) var(--space); overflow-x: auto; }
+
+/* Tables (used in checkout + orders) */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 8px; border-bottom: 1px solid var(--color-border); text-align: left; }
+
+/* ===================== Small screens (360 px) ===================== */
+@media (max-width: 700px) {
+  .site-header { padding: 12px var(--space); }
+  .checkout { grid-template-columns: 1fr; }
+  .cart-item { grid-template-columns: 72px 1fr; }
+  .cart-item__image { width: 72px; height: 56px; }
+  .cart-item__subtotal { text-align: left; min-width: 0; }
+  .cart-item .qty, .cart-item__subtotal, .cart-item .btn { grid-column: 2; justify-self: start; }
+  .cart-footer { flex-direction: column; align-items: stretch; text-align: right; }
+  .cart-footer .btn { text-align: center; }
+  .order-card__total { margin-left: 0; }
+}

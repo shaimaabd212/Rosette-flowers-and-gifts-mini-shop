@@ -1,0 +1,63 @@
+/* =====================================================================
+   Shared base styles for the shop AND the admin dashboard.
+   Put design tokens (colours, spacing) here; page styles go in shop/css or admin/css.
+   ===================================================================== */
+:root {
+  --color-bg: #f6f5f1;
+  --color-surface: #fffdf8;
+  --color-text: #1d2433;
+  --color-muted: #5b6475;
+  --color-primary: #2f5bea;
+  --color-danger: #b3261e;
+  --color-success: #1e7a4c;
+  --color-border: #e2dfd6;
+  --radius: 10px;
+  --space: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: var(--font); background: var(--color-bg); color: var(--color-text); line-height: 1.5; }
+img { max-width: 100%; display: block; }
+a { color: var(--color-primary); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: var(--space); }
+
+.btn { display: inline-block; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--color-primary);
+       background: var(--color-primary); color: #fff; font: inherit; cursor: pointer; text-decoration: none; }
+.btn--secondary { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.btn--danger { background: var(--color-danger); border-color: var(--color-danger); }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+input, select, textarea { font: inherit; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius); width: 100%; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field { margin-bottom: var(--space); }
+[data-error-for] { color: var(--color-danger); }
+
+.message { padding: 10px 14px; border-radius: var(--radius); margin: var(--space) 0; }
+.message--info { background: #e8eefc; }
+.message--error { background: #fbe9e7; color: var(--color-danger); }
+.message--success { background: #e6f4ec; color: var(--color-success); }
+
+/* ---- Shared components (agreed class names, used by shop AND admin) ---- */
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.muted { color: var(--color-muted); }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space); }
+.btn--small { padding: 4px 10px; font-size: .9rem; }
+.btn--block { display: block; width: 100%; }
+.btn:disabled { cursor: not-allowed; }
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary); text-decoration: underline; cursor: pointer; }
+.link-button:disabled { opacity: .6; cursor: wait; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.empty-state { list-style: none; text-align: center; padding: calc(var(--space) * 2); background: var(--color-surface);
+               border: 1px dashed var(--color-border); border-radius: var(--radius); }
+
+/* Order status badges: .badge.badge--pending | paid | shipped | delivered | cancelled */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+         text-transform: capitalize; background: #eceae4; color: var(--color-text); }
+.badge--pending   { background: #fff4d6; color: #7a5300; }
+.badge--paid      { background: #e8eefc; color: #1f3fa8; }
+.badge--shipped   { background: #e9e4fb; color: #4b2fa0; }
+.badge--delivered { background: #e6f4ec; color: var(--color-success); }
+.badge--cancelled { background: #fbe9e7; color: var(--color-danger); }

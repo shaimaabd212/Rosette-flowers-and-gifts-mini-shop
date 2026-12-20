@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">[Shop name]</a>
+    <nav aria-label="Main">
+      <a href="index.html">Products</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="orders.html">My orders</a>
+      <span id="auth-area" class="auth-area"></span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="auth-card">
+      <h1>Log in</h1>
+      <p id="message" role="alert" hidden></p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <small data-error-for="email"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="btn btn--secondary" data-toggle-password="password" aria-label="Show password">Show</button>
+          </div>
+          <small data-error-for="password"></small>
+        </div>
+        <button type="submit" class="btn btn--block">Log in</button>
+      </form>
+
+      <p>No account? <a id="register-link" href="register.html">Create one</a></p>
+    </section>
+  </main>
+
+  <!-- Order matters: config → api → ui → layout → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
