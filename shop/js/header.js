@@ -14,6 +14,7 @@ function renderAuthArea() {
     const link = document.createElement("a");
     link.href = "login.html";
     link.textContent = "Log in";
+    if (location.pathname.endsWith("/login.html")) link.setAttribute("aria-current", "page"); // underline it on its own page
     area.append(link);
     return;
   }
