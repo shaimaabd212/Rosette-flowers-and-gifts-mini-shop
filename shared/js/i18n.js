@@ -85,6 +85,9 @@ const AR = {
   // Shop: product details
   "In stock: {stock}": "المتوفر: {stock}",
   "The product did not load.": "لم يتم تحميل المنتج.",
+
+  // Shop: wrong product
+  "Product not found": "المنتج غير موجود",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */

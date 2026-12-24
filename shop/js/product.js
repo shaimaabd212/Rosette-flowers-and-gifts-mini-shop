@@ -42,15 +42,22 @@ function renderProduct(product) {
 
 async function loadProduct() {
   const id = getParam("id");
-  showMessage(messageBox, t("Loading…"), "info");
 
+  // No id, or an id that is not a number → there is no such product
+  if (!/^\d+$/.test(id ?? "")) {
+    showMessage(messageBox, t("Product not found"), "error");
+    return;
+  }
+
+  showMessage(messageBox, t("Loading…"), "info");
   try {
-    const product = await api("/products/" + encodeURIComponent(id ?? ""));
+    const product = await api("/products/" + id);
     renderProduct(product);
     showMessage(messageBox, "");
     if (typeof setupAddToCart === "function") setupAddToCart(product); // S3 (Shaima)
   } catch (error) {
-    showMessage(messageBox, t("The product did not load.") + " " + error.message, "error");
+    const text = error.status === 404 ? t("Product not found") : t("The product did not load.") + " " + error.message;
+    showMessage(messageBox, text, "error");
   }
 }
 
