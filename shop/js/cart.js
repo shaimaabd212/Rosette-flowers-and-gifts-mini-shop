@@ -1,8 +1,28 @@
-// MODULE S3 · Cart  ·  Owner: [name]
+// MODULE S3 · Cart  ·  Owner: Shaima
 // Your cart
-requireLogin();
-// TODO 1  GET /cart                  → { items: [{ product_id, quantity, subtotal, product }], count, total }
-// TODO 2  Render each item with − / + buttons and a "Remove" button
-// TODO 3  PATCH /cart/{productId} { quantity }   (change quantity)
-// TODO 4  DELETE /cart/{productId}               (remove one)    DELETE /cart (empty all)
-// TODO 5  Every cart call returns the full cart → just re-render. Empty cart → hide checkout link
+
+requireLogin(); // not logged in → login.html?next=cart.html, then back here
+
+const message = $("#message");
+const emptyCart = $("#empty-cart");
+
+/** Draw the whole cart. cart = { items: [...], count, total } */
+function renderCart(cart) {
+  setCartCount(cart.count); // header.js
+  emptyCart.hidden = cart.items.length > 0; // no items → show the "empty" message
+}
+
+/** GET /cart */
+async function loadCart() {
+  showMessage(message, "Loading your cart…", "info");
+  try {
+    const cart = await api("/cart");
+    showMessage(message, "");
+    renderCart(cart);
+  } catch (error) {
+    if (error.status === 401) requireLogin(); // the login expired
+    showMessage(message, "Your cart did not load. " + error.message, "error");
+  }
+}
+
+if (auth.isLoggedIn()) loadCart();
