@@ -1,4 +1,15 @@
-# Rosette: Flowers & Gifts Mini Shop
+<div align="center">
+
+<img src="assets/images/logo.svg" alt="Rosette logo: a gift box tied with a flower" width="130">
+
+# Rosette | روزيت
+
+**Fresh flowers, wrapped gifts**<br>
+زهور نضرة، وهدايا مغلّفة
+
+[Team](#team-and-task-division) &nbsp;|&nbsp; [Getting started](#getting-started) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [API](#api)
+
+</div>
 
 Rosette is a complete online shop for flowers, bouquets and gift items, built with plain HTML, CSS and JavaScript. It has two parts that share one API:
 
