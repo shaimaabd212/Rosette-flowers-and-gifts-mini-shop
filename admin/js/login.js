@@ -28,3 +28,10 @@ form.addEventListener("submit", async (event) => {
     setLoading(button, false);
   }
 });
+
+// Quick testing: write the course's demo account in the form
+$("#fill-demo").addEventListener("click", () => {
+  $("#email").value = "admin@shop.test";
+  $("#password").value = "password";
+  $("button[type=submit]", form).focus(); // press Enter to log in
+});

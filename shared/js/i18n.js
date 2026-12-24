@@ -131,6 +131,10 @@ const AR = {
   "Date": "التاريخ",
   "Status": "الحالة",
   "Total": "الإجمالي",
+
+  // Admin: demo account
+  "Demo account": "حساب تجريبي",
+  "Fill it in": "املأ الحقول",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */

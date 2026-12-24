@@ -57,3 +57,9 @@ html[dir="rtl"] .admin-login__form input { text-align: right; }
 /* Wide tables scroll sideways on a phone */
 .table-scroll { overflow-x: auto; }
 .table-scroll .table { min-width: 560px; }
+
+/* Demo account box */
+.demo-login { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px;
+              padding: 14px 18px; border-radius: 14px; background: var(--color-dew); }
+.demo-login p { margin: 0; }
+.admin-login__form .demo-login .btn { width: auto; border: 2px solid var(--color-primary); color: var(--color-primary); }
