@@ -1,4 +1,4 @@
-// MODULE A1 · Dashboard  ·  Owner: [name]
+// MODULE A1 · Dashboard  ·  Owner: Yasmina
 // Admin · Dashboard
 requireAdmin();
     // TODO 1  GET /admin/stats

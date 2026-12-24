@@ -97,6 +97,17 @@ const AR = {
   "Go to the shop": "الذهاب إلى المتجر",
   "This account is not an admin.": "هذا الحساب ليس حساب مدير.",
   "Please wait…": "لحظة من فضلك…",
+
+  // Admin: dashboard
+  "Dashboard · Rosette": "لوحة الإدارة · روزيت",
+  "Dashboard": "لوحة الإدارة",
+  "Categories": "التصنيفات",
+  "Orders": "الطلبات",
+  "Customers": "العملاء",
+  "Shop numbers": "أرقام المتجر",
+  "Orders by status": "الطلبات حسب الحالة",
+  "Low stock (under 5)": "مخزون منخفض (أقل من 5)",
+  "Recent orders": "أحدث الطلبات",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
