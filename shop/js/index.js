@@ -45,8 +45,11 @@ function productCard(product) {
   return card;
 }
 
+let lastRequest = 0;
+
 /** Ask the API for products and draw them. States: loading → cards, "nothing found" or an error. */
 async function loadProducts() {
+  const request = ++lastRequest; // a slow old answer must not replace a newer one
   showMessage(statusBox, t("Loading…"), "info");
   grid.replaceChildren();
 
@@ -55,9 +58,11 @@ async function loadProducts() {
 
   try {
     const result = await api("/products?" + query); // { data, current_page, last_page, total }
+    if (request !== lastRequest) return;
     grid.replaceChildren(...result.data.map(productCard));
     showMessage(statusBox, result.data.length ? "" : t("No products found. Try another word or category."), "info");
   } catch (error) {
+    if (request !== lastRequest) return;
     showMessage(statusBox, t("The products did not load.") + " " + error.message, "error");
   }
 }
@@ -87,6 +92,16 @@ function setFilter(name, value) {
 }
 
 $("#category").addEventListener("change", (event) => setFilter("category", event.target.value));
+
+// ---- Search: wait until typing stops for 300 ms, so we don't ask the API on every letter ----
+let searchTimer;
+$("#search").addEventListener("input", (event) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => setFilter("search", event.target.value.trim()), 300);
+});
+
+// Enter must not reload the page
+$("#filters").addEventListener("submit", (event) => event.preventDefault());
 
 loadCategories();
 loadProducts();
