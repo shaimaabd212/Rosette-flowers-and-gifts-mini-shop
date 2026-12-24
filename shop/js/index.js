@@ -62,4 +62,31 @@ async function loadProducts() {
   }
 }
 
+// ---- Category filter ----
+
+/** GET /categories → one <option> for each category. */
+async function loadCategories() {
+  try {
+    const categories = await api("/categories");
+    categories.forEach((category) => {
+      const option = document.createElement("option");
+      option.value = category.slug;
+      option.textContent = category.name;
+      $("#category").append(option);
+    });
+  } catch {
+    // The list stays on "All categories". loadProducts() shows the error message.
+  }
+}
+
+/** Change one filter, go back to page 1 and load again. */
+function setFilter(name, value) {
+  filters[name] = value;
+  filters.page = 1;
+  loadProducts();
+}
+
+$("#category").addEventListener("change", (event) => setFilter("category", event.target.value));
+
+loadCategories();
 loadProducts();
