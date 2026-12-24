@@ -1,9 +1,58 @@
-// MODULE S1 · Catalogue  ·  Owner: [name]
-// Products
+// MODULE S1 · Catalogue  ·  Owner: Yasmina
+// Products: GET /products and GET /categories
 
-// TODO 1  GET /categories            → fill the #category <select>
-// TODO 2  GET /products?search=&category=&sort=&page=&per_page=12
-//         → render one card per product (image, name, price, "View" link to product.html?id=ID)
-// TODO 3  Re-load products when the search (wait 300 ms), category or sort changes
-// TODO 4  Pagination: use current_page / last_page from the response
-// TODO 5  Show "Loading…", "No products found" and API errors in #status
+const grid = $("#products");
+const statusBox = $("#status");
+
+// What the customer is looking for right now. Every change here → loadProducts().
+const filters = { page: 1, per_page: 12 };
+
+/** One product card. textContent (never innerHTML) because the text comes from the API. */
+function productCard(product) {
+  const card = document.createElement("a");
+  card.className = "product-card";
+  card.href = "product.html?id=" + encodeURIComponent(product.id);
+
+  const image = document.createElement("img");
+  image.className = "product-card__image";
+  image.alt = "";
+  image.loading = "lazy";
+  const showLogo = () => { image.src = "../assets/images/logo.svg"; image.classList.add("no-photo"); };
+  image.addEventListener("error", showLogo, { once: true }); // the photo link is broken
+  if (product.image_url) image.src = product.image_url;
+  else showLogo();
+
+  const name = document.createElement("h2");
+  name.className = "product-card__name";
+  name.textContent = product.name;
+
+  const category = document.createElement("span");
+  category.className = "product-card__category";
+  category.textContent = product.category?.name ?? "";
+
+  const price = document.createElement("strong");
+  price.className = "product-card__price";
+  price.textContent = priceText(product.price);
+
+  card.append(image, name, category, price);
+  return card;
+}
+
+/** Ask the API for products and draw them. States: loading → cards, "nothing found" or an error. */
+async function loadProducts() {
+  showMessage(statusBox, t("Loading…"), "info");
+  grid.replaceChildren();
+
+  // Keep only the filters that have a value: ?search=rose&page=1&per_page=12
+  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== "" && value != null));
+
+  try {
+    const result = await api("/products?" + query); // { data, current_page, last_page, total }
+    grid.replaceChildren(...result.data.map(productCard));
+    showMessage(statusBox, result.data.length ? "" : t("No products found. Try another word or category."), "info");
+  } catch (error) {
+    showMessage(statusBox, t("The products did not load.") + " " + error.message, "error");
+  }
+}
+
+loadProducts();

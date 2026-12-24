@@ -60,6 +60,11 @@ const AR = {
   "Price: high to low": "السعر: من الأعلى إلى الأقل",
   "Name": "الاسم",
   "Pages": "الصفحات",
+
+  // Shop: messages
+  "Loading…": "جارٍ التحميل…",
+  "No products found. Try another word or category.": "لا توجد منتجات. جرّب كلمة أو تصنيفًا آخر.",
+  "The products did not load.": "لم يتم تحميل المنتجات.",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
