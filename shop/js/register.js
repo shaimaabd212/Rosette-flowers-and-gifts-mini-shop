@@ -36,7 +36,20 @@ form.addEventListener("submit", async (event) => {
     // Step 6: error
     // 422 → error.errors = { email: ["The email has already been taken."], ... }
     showFieldErrors(form, error.errors); // each message goes under its own field
-    showMessage(message, error.message, "error"); // one sentence at the top
     setLoading(button, false); // enable the button again so the user can retry
+
+    const firstField = Object.keys(error.errors || {})[0];
+    if (firstField) document.getElementById(firstField)?.focus(); // jump to the first wrong field
+    else showMessage(message, error.message, "error"); // no field to blame, e.g. the API is off
   }
+});
+
+// "Show password" / "Hide password" for both password fields
+const showButton = $("#show-password");
+
+showButton.addEventListener("click", () => {
+  const show = $("#password").type === "password"; // hidden now → show it
+  $("#password").type = show ? "text" : "password";
+  $("#password_confirmation").type = show ? "text" : "password";
+  showButton.textContent = show ? "Hide password" : "Show password";
 });
