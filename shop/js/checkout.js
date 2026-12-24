@@ -60,4 +60,43 @@ async function loadSummary() {
   }
 }
 
+// ---- Place order ----
+const form = $("#checkout-form");
+const orderError = $("#order-error");
+
+/** Show the error under the address and put the cursor there. */
+function showAddressError(text) {
+  showFieldErrors(form, { shipping_address: [text] });
+  $("#address").focus();
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("button[type=submit]", form);
+  const address = $("#address").value.trim();
+  showFieldErrors(form); // clear old errors
+  showMessage(orderError, "");
+
+  if (!address) {
+    showAddressError("Please enter your shipping address.");
+    return;
+  }
+
+  setLoading(button, true, "Placing order…"); // disabled, so nobody orders twice
+
+  try {
+    // POST /orders → the new order. The API lowers the stock and empties the cart.
+    const order = await api("/orders", { method: "POST", body: { shipping_address: address } });
+    // replace(): the Back button skips this finished checkout
+    location.replace("orders.html?placed=" + order.id);
+  } catch (error) {
+    setLoading(button, false);
+    if (error.status === 401) requireLogin(); // the login expired
+
+    const addressError = error.errors?.shipping_address?.[0];
+    if (addressError) showAddressError(addressError);
+    else showMessage(orderError, error.message, "error"); // empty cart, not enough stock, API is off
+  }
+});
+
 if (auth.isLoggedIn()) loadSummary();

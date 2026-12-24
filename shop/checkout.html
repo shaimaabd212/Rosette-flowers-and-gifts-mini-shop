@@ -36,6 +36,22 @@
 
     <!-- Shown only when the cart has items -->
     <div id="checkout" class="checkout" hidden>
+      <form id="checkout-form" novalidate>
+        <div class="field">
+          <label for="address">Shipping address</label>
+          <textarea id="address" name="shipping_address" rows="4" autocomplete="street-address" aria-describedby="address-error" required></textarea>
+          <small id="address-error" data-error-for="shipping_address"></small>
+        </div>
+
+        <!-- Errors about the whole order, e.g. not enough stock -->
+        <p id="order-error" role="alert" hidden></p>
+
+        <div class="checkout__actions">
+          <button type="submit" class="btn">Place order</button>
+          <a class="btn btn--secondary" href="cart.html">Back to cart</a>
+        </div>
+      </form>
+
       <section class="summary" aria-labelledby="summary-title">
         <h2 id="summary-title">Order summary</h2>
         <ul id="summary-items" class="summary__items"></ul>
