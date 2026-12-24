@@ -1,4 +1,15 @@
-# Rosette: Flowers & Gifts Mini Shop
+<div align="center">
+
+<img src="assets/images/logo.svg" alt="Rosette logo: a gift box tied with a flower" width="130">
+
+# Rosette | روزيت
+
+**Fresh flowers, wrapped gifts**<br>
+زهور نضرة، وهدايا مغلّفة
+
+[Pages](#pages) &nbsp;|&nbsp; [Team](#team-and-task-division) &nbsp;|&nbsp; [Getting started](#getting-started) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [API](#api)
+
+</div>
 
 Rosette is a complete online shop for flowers, bouquets and gift items, built with plain HTML, CSS and JavaScript. It has two parts that share one API:
 
@@ -9,8 +20,15 @@ A product added in the dashboard appears in the shop, and an order placed in the
 
 This is a group project for the Front-End Development course.
 
+## Pages
+
+| Home, English | Home, Arabic |
+| :---: | :---: |
+| <img src="assets/images/screenshots/home-english.jpg" alt="Home page in English"> | <img src="assets/images/screenshots/home-arabic.jpg" alt="Home page in Arabic"> |
+
 ## Contents
 
+- [Pages](#pages)
 - [Team and task division](#team-and-task-division)
 - [Technologies](#technologies)
 - [Folder structure](#folder-structure)
