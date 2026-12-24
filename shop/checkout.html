@@ -1,42 +1,54 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Checkout</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout · Rosette</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/shop.css">
-      </head>
-      <body>
-        <header class="site-header">
-  <a href="index.html" class="logo">[Shop name]</a>
-  <nav aria-label="Main">
-    <a href="index.html">Products</a>
-    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-    <a href="orders.html">My orders</a>
-    <span id="auth-area" class="auth-area"></span>
-  </nav>
-</header>
-        <main class="container">
-          <h1>Checkout</h1>
-  <section id="summary"></section>
-  <form id="checkout-form">
-    <div class="field">
-      <label for="address">Shipping address</label>
-      <textarea id="address" rows="3" required></textarea>
-      <small data-error-for="shipping_address"></small>
-    </div>
-    <button type="submit" class="btn">Place order</button>
-  </form>
-  <p id="message" hidden></p>
-        </main>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+</head>
+<body class="customer-page">
+  <header class="site-header">
+    <a href="../index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="40" height="40"><span>Rosette</span></a>
+    <nav aria-label="Main menu">
+      <a href="index.html">Shop</a>
+      <a href="orders.html">My orders</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <!-- header.js writes "Hi, name · Log out" here -->
+      <span id="auth-area" class="auth-area"></span>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/header.js"></script>
-        <script src="js/checkout.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <h1 class="page-title">Checkout</h1>
+
+    <!-- "Loading…" and errors -->
+    <p id="message" role="status" hidden></p>
+
+    <!-- Shown only when the cart has no items -->
+    <section id="empty-cart" class="empty-state" hidden>
+      <h2>Your cart is empty</h2>
+      <p>Add something to your cart before you check out.</p>
+      <a class="btn" href="index.html">Browse the shop</a>
+    </section>
+
+    <!-- Shown only when the cart has items -->
+    <div id="checkout" class="checkout" hidden>
+      <section class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <ul id="summary-items" class="summary__items"></ul>
+        <p class="summary__total"><span>Total</span> <strong id="summary-total"></strong></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Order matters: config → api → ui → header → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

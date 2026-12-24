@@ -187,3 +187,18 @@ html[dir="rtl"] :is(.product-card__name, .product-detail__name, .product-detail_
   .cart-item__info { grid-column: 2 / -1; }
   .cart-item__remove { grid-column: 2 / -1; justify-self: start; padding: 6px 0; }
 }
+
+/* ===== S4 · Checkout page ===== */
+.checkout { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: start; margin-bottom: 40px; }
+.summary { padding: 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; }
+.summary h2 { margin: 0 0 16px; font-size: 1.5rem; }
+.summary__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.summary__item { display: grid; grid-template-columns: 60px 1fr auto; gap: 12px; align-items: center; }
+.summary__image { width: 60px; height: 48px; object-fit: cover; border-radius: 10px; background: var(--color-blush); }
+.summary__name { min-width: 0; overflow-wrap: anywhere; }
+.summary__price { white-space: nowrap; }
+.summary__total { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 0; padding-top: 16px;
+                  border-top: 1px solid var(--color-border); }
+.summary__total strong { font-size: 1.6rem; }
+
+@media (max-width: 760px) { .checkout { grid-template-columns: 1fr; } }
