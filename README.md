@@ -18,6 +18,7 @@ This is a group project for the Front-End Development course.
 - [Features](#features)
 - [API](#api)
 - [Visual identity](#visual-identity)
+- [Photo credits](#photo-credits)
 - [Project rules](#project-rules)
 - [Git workflow](#git-workflow)
 - [Testing](#testing)
@@ -188,6 +189,22 @@ The site has an Arabic and English button. `shared/js/i18n.js` translates the pa
 All four fonts come from Google Fonts.
 
 Shared class names such as `.btn`, `.card`, `.badge` and `.table` are used on every page.
+
+## Photo credits
+
+The photos in `assets/images` come from the free collection on [Unsplash](https://unsplash.com).
+
+| File | Photo |
+| --- | --- |
+| `hero.jpg` | [Flower buckets outside a shop](https://unsplash.com/photos/pink-flowers-in-gray-steel-bucket-D4Blldtly00) |
+| `rose.jpg` | [Rose bouquet](https://unsplash.com/photos/a-bouquet-of-pink-and-white-flowers-laying-on-a-lace-covered-surface-Zk453U_xIuA) |
+| `plant.jpg` | [Potted plant](https://unsplash.com/photos/green-snake-plant-on-table-nvo7jmzDDew) |
+| `box.jpg` | [Gift box](https://unsplash.com/photos/a-present-wrapped-in-pink-ribbon-on-a-floral-background-6oAWnDGR4JY) |
+| `card.jpg` | [Greeting card](https://unsplash.com/photos/a-card-with-a-watercolor-painting-of-flowers-on-it-kP41w58V4jw) |
+| `tulip.jpg` | [White tulips](https://unsplash.com/photos/a-vase-of-white-tulips-with-green-leaves-ssaxlODSHSY) |
+| `cactus.jpg` | [Cactus](https://unsplash.com/photos/green-cactus-N9lmtlOuaDM) |
+| `peony.jpg` | [Roses and peony buds](https://unsplash.com/photos/pink-roses-and-peony-buds-AiTE9NFQZ3I) |
+| `peach.jpg` | [Bouquet in cream paper](https://unsplash.com/photos/a-white-flower-bouquet-JdLbwqm3ydw) |
 
 ## Project rules
 
