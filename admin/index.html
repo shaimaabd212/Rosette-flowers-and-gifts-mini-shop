@@ -1,37 +1,44 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin · Dashboard</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n>Dashboard · Rosette</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/admin.css">
-      </head>
-      <body>
-        <header class="admin-header">
-  <strong>[Shop name] · Admin</strong>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="products.html">Products</a>
-    <a href="categories.html">Categories</a>
-    <a href="orders.html">Orders</a>
-    <a href="customers.html">Customers</a>
-    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
-  </nav>
-</header>
-        <main class="container">
-          <h1>Dashboard</h1>
-  <section id="stats" class="stat-cards"></section>
-  <section><h2>Orders by status</h2><div id="orders-by-status"></div></section>
-  <section><h2>Low stock (under 5)</h2><ul id="low-stock"></ul></section>
-  <section><h2>Recent orders</h2><table id="recent-orders"></table></section>
-        </main>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+  <script src="../shared/js/i18n.js"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <span class="admin-brand"><img src="../assets/images/logo.svg" alt="" width="40" height="40"><span data-i18n>Rosette admin</span></span>
+    <nav aria-label="Main menu" data-i18n-label="Main menu">
+      <a href="index.html" aria-current="page" data-i18n>Dashboard</a>
+      <a href="products.html" data-i18n>Products</a>
+      <a href="categories.html" data-i18n>Categories</a>
+      <a href="orders.html" data-i18n>Orders</a>
+      <a href="customers.html" data-i18n>Customers</a>
+      <button type="button" class="lang-button" data-lang-toggle>العربية</button>
+      <button type="button" id="logout-button" class="btn btn--secondary" data-i18n>Log out</button>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/index.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <h1 data-i18n>Dashboard</h1>
+    <p id="message" role="status" hidden></p>
+    <section id="stats" class="stat-cards" aria-label="Shop numbers" data-i18n-label="Shop numbers"></section>
+    <div id="details" class="dashboard-columns" hidden>
+      <section><h2 data-i18n>Orders by status</h2><div id="orders-by-status" class="status-bars"></div></section>
+      <section><h2 data-i18n>Low stock (under 5)</h2><ul id="low-stock" class="low-stock"></ul></section>
+      <section class="dashboard-columns__wide"><h2 data-i18n>Recent orders</h2><div class="table-scroll"><table id="recent-orders" class="table"></table></div></section>
+    </div>
+  </main>
+
+  <!-- Order matters: config → api → ui → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
