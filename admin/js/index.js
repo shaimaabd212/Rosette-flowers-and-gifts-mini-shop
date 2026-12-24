@@ -58,6 +58,36 @@ function renderLowStock(products = []) {
   }));
 }
 
+/** The 5 newest orders. Each number opens the order. */
+function renderRecentOrders(orders = []) {
+  const table = $("#recent-orders");
+  table.replaceChildren();
+  if (!orders.length) {
+    table.createTBody().insertRow().append(element("td", "", t("No orders yet.")));
+    return;
+  }
+
+  const head = table.createTHead().insertRow();
+  ["Order number", "Customer", "Date", "Status", "Total"].forEach((title) => {
+    const th = element("th", "", t(title));
+    th.scope = "col";
+    head.append(th);
+  });
+
+  const body = table.createTBody();
+  orders.slice(0, 5).forEach((order) => {
+    const row = body.insertRow();
+    const link = element("a", "", "#" + order.id);
+    link.href = "order.html?id=" + encodeURIComponent(order.id);
+    link.dir = "ltr";
+    row.insertCell().append(link);
+    row.insertCell().textContent = order.user?.name ?? "";
+    row.insertCell().textContent = order.created_at ? dateText(order.created_at) : "";
+    row.insertCell().append(element("span", "badge badge--" + order.status, t(STATUS_LABELS[order.status] ?? order.status)));
+    row.insertCell().textContent = priceText(order.total);
+  });
+}
+
 async function loadDashboard() {
   showMessage(messageBox, t("Loading…"), "info");
   try {
@@ -65,6 +95,7 @@ async function loadDashboard() {
     renderStatCards(stats);
     renderOrdersByStatus(stats.orders_by_status);
     renderLowStock(stats.low_stock);
+    renderRecentOrders(stats.recent_orders);
     $("#details").hidden = false;
     showMessage(messageBox, "");
   } catch (error) {

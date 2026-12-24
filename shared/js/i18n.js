@@ -123,6 +123,14 @@ const AR = {
   // Admin: low stock
   "All products have enough stock.": "مخزون كل المنتجات كافٍ.",
   "{stock} left": "بقي {stock}",
+
+  // Admin: recent orders
+  "No orders yet.": "لا توجد طلبات بعد.",
+  "Order number": "رقم الطلب",
+  "Customer": "العميل",
+  "Date": "التاريخ",
+  "Status": "الحالة",
+  "Total": "الإجمالي",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
