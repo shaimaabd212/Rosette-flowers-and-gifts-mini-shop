@@ -68,6 +68,11 @@ const AR = {
 
   // Stock
   "Out of stock": "نفد من المخزون",
+
+  // Pagination
+  "Previous": "السابق",
+  "Next": "التالي",
+  "Page {page} of {last}": "صفحة {page} من {last}",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */

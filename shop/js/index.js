@@ -45,6 +45,31 @@ function productCard(product) {
   return card;
 }
 
+/** Previous · Page X of Y · Next */
+function renderPagination({ current_page, last_page }) {
+  const nav = $("#pagination");
+  nav.replaceChildren();
+  if (last_page <= 1) return;
+
+  const pageButton = (text, page) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn--secondary";
+    button.textContent = t(text);
+    button.disabled = page < 1 || page > last_page;
+    button.addEventListener("click", () => {
+      filters.page = page;
+      loadProducts();
+      $("h1").scrollIntoView();
+    });
+    return button;
+  };
+
+  const label = document.createElement("span");
+  label.textContent = t("Page {page} of {last}", { page: current_page, last: last_page });
+  nav.append(pageButton("Previous", current_page - 1), label, pageButton("Next", current_page + 1));
+}
+
 let lastRequest = 0;
 
 /** Ask the API for products and draw them. States: loading → cards, "nothing found" or an error. */
@@ -52,6 +77,7 @@ async function loadProducts() {
   const request = ++lastRequest; // a slow old answer must not replace a newer one
   showMessage(statusBox, t("Loading…"), "info");
   grid.replaceChildren();
+  $("#pagination").replaceChildren();
 
   // Keep only the filters that have a value: ?search=rose&page=1&per_page=12
   const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== "" && value != null));
@@ -60,6 +86,7 @@ async function loadProducts() {
     const result = await api("/products?" + query); // { data, current_page, last_page, total }
     if (request !== lastRequest) return;
     grid.replaceChildren(...result.data.map(productCard));
+    renderPagination(result);
     showMessage(statusBox, result.data.length ? "" : t("No products found. Try another word or category."), "info");
   } catch (error) {
     if (request !== lastRequest) return;
