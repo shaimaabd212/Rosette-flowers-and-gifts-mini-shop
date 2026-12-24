@@ -57,3 +57,11 @@ html[lang="ar"] h1, html[lang="ar"] h2 { font-weight: 700; line-height: 1.4; }
 /* Button that changes the language */
 .lang-button { min-height: 40px; padding: 4px 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent;
                color: inherit; font: 700 1rem "Mulish", "Almarai", sans-serif; cursor: pointer; }
+
+/* Order status badges: <span class="badge badge--pending"> */
+.badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .95rem; font-weight: 700; background: var(--color-border); }
+.badge--pending { background: #fbe7bf; color: #6b4700; }
+.badge--paid { background: #d8e6f3; color: #1f4b73; }
+.badge--shipped { background: #e7ddf0; color: #55347a; }
+.badge--delivered { background: #dce8dc; color: #234a34; }
+.badge--cancelled { background: #f6d5d9; color: #8a2440; }

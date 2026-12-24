@@ -86,3 +86,16 @@ html[dir="rtl"] :is(.product-card__name, .product-detail__name, .product-detail_
 .pagination .btn:disabled { border-color: #c9cfc5; color: #6a7167; opacity: 1; cursor: not-allowed; }
 
 .filters__field--price { flex: 0 1 140px; }
+
+/* ===== S1 · Product page ===== */
+.back-link { display: inline-block; margin: 16px 0 24px; font-weight: 700; }
+.product-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px 48px; align-items: center; }
+.product-detail__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; background: var(--color-blush); }
+.product-detail__info { display: grid; gap: 14px; justify-items: start; }
+.product-detail__info p { margin: 0; }
+.product-detail__category { color: var(--color-muted); }
+.product-detail__name { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); }
+.product-detail__price { font-size: 1.8rem; }
+.product-detail__description { font-size: 1.1rem; line-height: 1.7; }
+.product-detail__stock { font-weight: 700; color: var(--color-success); }
+.product-detail__stock--out { color: var(--color-danger); }

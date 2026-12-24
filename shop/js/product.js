@@ -1,8 +1,64 @@
-// MODULE S1 · Catalogue (display) + S3 · Cart (Add to cart)  ·  Owner: [name]
-// Product
+// MODULE S1 · Catalogue (display)  ·  Owner: Yasmina
+//      + S3 · Cart (Add to cart)    ·  Owner: Shaima
+// Product: product.html?id=5
 
-// TODO 1  const id = getParam("id")
-// TODO 2  GET /products/{id}         → show image, name, category, description, price, stock
-// TODO 3  (S3) Quantity input (1 … stock) + "Add to cart" button
-// TODO 4  (S3) POST /cart { product_id, quantity }   (needs login: if not logged in → login.html?next=…)
-// TODO 5  404 → show "Product not found". 422 → show error.message (e.g. not enough stock)
+const productBox = $("#product");
+const messageBox = $("#message");
+
+/** <tag class="…">text</tag>. textContent keeps API text safe. */
+function element(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  return el;
+}
+
+/** Image, category, name, price, description and stock. */
+function renderProduct(product) {
+  document.title = product.name + " · " + t("Rosette");
+
+  const image = document.createElement("img");
+  image.className = "product-detail__image";
+  image.alt = product.name;
+  const showLogo = () => { image.src = "../assets/images/logo.svg"; image.classList.add("no-photo"); };
+  image.addEventListener("error", showLogo, { once: true }); // the photo link is broken
+  if (product.image_url) image.src = product.image_url;
+  else showLogo();
+
+  const stock = Number(product.stock);
+  const info = document.createElement("div");
+  info.className = "product-detail__info";
+  info.append(
+    element("span", "product-detail__category", product.category?.name ?? ""),
+    element("h1", "product-detail__name", product.name),
+    element("strong", "product-detail__price", priceText(product.price)),
+    element("p", "product-detail__description", product.description ?? ""),
+    element("p", stock > 0 ? "product-detail__stock" : "product-detail__stock product-detail__stock--out",
+      stock > 0 ? t("In stock: {stock}", { stock }) : t("Out of stock")),
+  );
+
+  productBox.replaceChildren(image, info);
+}
+
+async function loadProduct() {
+  const id = getParam("id");
+
+  // No id, or an id that is not a number → there is no such product
+  if (!/^\d+$/.test(id ?? "")) {
+    showMessage(messageBox, t("Product not found"), "error");
+    return;
+  }
+
+  showMessage(messageBox, t("Loading…"), "info");
+  try {
+    const product = await api("/products/" + id);
+    renderProduct(product);
+    showMessage(messageBox, "");
+    if (typeof setupAddToCart === "function") setupAddToCart(product); // S3 (Shaima)
+  } catch (error) {
+    const text = error.status === 404 ? t("Product not found") : t("The product did not load.") + " " + error.message;
+    showMessage(messageBox, text, "error");
+  }
+}
+
+loadProduct();

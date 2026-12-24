@@ -77,6 +77,64 @@ const AR = {
   // Shop: price range
   "Price from": "السعر من",
   "Price to": "السعر إلى",
+
+  // Shop: product page
+  "Product · Rosette": "المنتج · روزيت",
+  "Back to all products": "العودة إلى كل المنتجات",
+
+  // Shop: product details
+  "In stock: {stock}": "المتوفر: {stock}",
+  "The product did not load.": "لم يتم تحميل المنتج.",
+
+  // Shop: wrong product
+  "Product not found": "المنتج غير موجود",
+
+  // Admin: log in
+  "Admin log in · Rosette": "دخول المدير · روزيت",
+  "Rosette admin": "إدارة روزيت",
+  "Email": "البريد الإلكتروني",
+  "Password": "كلمة المرور",
+  "Go to the shop": "الذهاب إلى المتجر",
+  "This account is not an admin.": "هذا الحساب ليس حساب مدير.",
+  "Please wait…": "لحظة من فضلك…",
+
+  // Admin: dashboard
+  "Dashboard · Rosette": "لوحة الإدارة · روزيت",
+  "Dashboard": "لوحة الإدارة",
+  "Categories": "التصنيفات",
+  "Orders": "الطلبات",
+  "Customers": "العملاء",
+  "Shop numbers": "أرقام المتجر",
+  "Orders by status": "الطلبات حسب الحالة",
+  "Low stock (under 5)": "مخزون منخفض (أقل من 5)",
+  "Recent orders": "أحدث الطلبات",
+
+  // Admin: numbers
+  "Revenue": "الإيرادات",
+  "The dashboard did not load.": "لم يتم تحميل لوحة الإدارة.",
+
+  // Order status
+  "Pending": "قيد الانتظار",
+  "Paid": "مدفوع",
+  "Shipped": "تم الشحن",
+  "Delivered": "تم التسليم",
+  "Cancelled": "ملغى",
+
+  // Admin: low stock
+  "All products have enough stock.": "مخزون كل المنتجات كافٍ.",
+  "{stock} left": "بقي {stock}",
+
+  // Admin: recent orders
+  "No orders yet.": "لا توجد طلبات بعد.",
+  "Order number": "رقم الطلب",
+  "Customer": "العميل",
+  "Date": "التاريخ",
+  "Status": "الحالة",
+  "Total": "الإجمالي",
+
+  // Admin: demo account
+  "Demo account": "حساب تجريبي",
+  "Fill it in": "املأ الحقول",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
