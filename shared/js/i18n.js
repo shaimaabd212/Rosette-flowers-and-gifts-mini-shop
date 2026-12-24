@@ -81,6 +81,10 @@ const AR = {
   // Shop: product page
   "Product · Rosette": "المنتج · روزيت",
   "Back to all products": "العودة إلى كل المنتجات",
+
+  // Shop: product details
+  "In stock: {stock}": "المتوفر: {stock}",
+  "The product did not load.": "لم يتم تحميل المنتج.",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
