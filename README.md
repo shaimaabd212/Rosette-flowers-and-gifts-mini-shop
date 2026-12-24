@@ -26,12 +26,6 @@ This is a group project for the Front-End Development course.
 | :---: | :---: |
 | <img src="assets/images/screenshots/home-english.jpg" alt="Home page in English"> | <img src="assets/images/screenshots/home-arabic.jpg" alt="Home page in Arabic"> |
 
-| Shop, Arabic | Admin dashboard, English |
-| :---: | :---: |
-| <img src="assets/images/screenshots/shop-arabic.jpg" alt="Product list in Arabic"> | <img src="assets/images/screenshots/dashboard-english.jpg" alt="Admin dashboard in English"> |
-
-The products, orders and numbers in the last two pictures are sample data.
-
 ## Contents
 
 - [Pages](#pages)
