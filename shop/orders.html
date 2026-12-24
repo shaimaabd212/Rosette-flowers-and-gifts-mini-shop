@@ -1,34 +1,47 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>My orders</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My orders · Rosette</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/shop.css">
-      </head>
-      <body>
-        <header class="site-header">
-  <a href="index.html" class="logo">[Shop name]</a>
-  <nav aria-label="Main">
-    <a href="index.html">Products</a>
-    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-    <a href="orders.html">My orders</a>
-    <span id="auth-area" class="auth-area"></span>
-  </nav>
-</header>
-        <main class="container">
-          <h1>My orders</h1>
-  <p id="message" hidden></p>
-  <div id="orders"></div>
-        </main>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+</head>
+<body class="customer-page">
+  <header class="site-header">
+    <a href="../index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="40" height="40"><span>Rosette</span></a>
+    <nav aria-label="Main menu">
+      <a href="index.html">Shop</a>
+      <a href="orders.html" aria-current="page">My orders</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <!-- header.js writes "Hi, name · Log out" here -->
+      <span id="auth-area" class="auth-area"></span>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/header.js"></script>
-        <script src="js/orders.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <h1 class="page-title">My orders</h1>
+
+    <!-- "Loading…" and errors -->
+    <p id="message" role="status" hidden></p>
+
+    <!-- Shown only when there are no orders -->
+    <section id="no-orders" class="empty-state" hidden>
+      <h2>You have no orders yet</h2>
+      <p>Your orders and their status will appear here.</p>
+      <a class="btn" href="index.html">Browse the shop</a>
+    </section>
+
+    <ul id="orders" class="orders"></ul>
+  </main>
+
+  <!-- Order matters: config → api → ui → header → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>
