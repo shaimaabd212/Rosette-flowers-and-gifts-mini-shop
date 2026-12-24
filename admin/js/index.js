@@ -28,11 +28,28 @@ function renderStatCards(stats) {
   }));
 }
 
+const STATUS_LABELS = { pending: "Pending", paid: "Paid", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled" };
+
+/** A bar for each status. The longest bar is the status with the most orders. */
+function renderOrdersByStatus(counts = {}) {
+  const most = Math.max(1, ...Object.values(counts).map(Number));
+  $("#orders-by-status").replaceChildren(...Object.keys(STATUS_LABELS).flatMap((status) => {
+    const count = Number(counts[status] ?? 0);
+    const track = element("div", "status-bars__track", "");
+    const bar = element("div", "status-bars__bar status-bars__bar--" + status, "");
+    bar.style.width = (count / most) * 100 + "%";
+    track.append(bar);
+    return [element("span", "", t(STATUS_LABELS[status])), track, element("strong", "", count)];
+  }));
+}
+
 async function loadDashboard() {
   showMessage(messageBox, t("Loading…"), "info");
   try {
     const stats = await api("/admin/stats");
     renderStatCards(stats);
+    renderOrdersByStatus(stats.orders_by_status);
+    $("#details").hidden = false;
     showMessage(messageBox, "");
   } catch (error) {
     if (error.status === 401 || error.status === 403) { logout("login.html"); return; } // login expired

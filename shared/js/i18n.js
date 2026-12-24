@@ -112,6 +112,13 @@ const AR = {
   // Admin: numbers
   "Revenue": "الإيرادات",
   "The dashboard did not load.": "لم يتم تحميل لوحة الإدارة.",
+
+  // Order status
+  "Pending": "قيد الانتظار",
+  "Paid": "مدفوع",
+  "Shipped": "تم الشحن",
+  "Delivered": "تم التسليم",
+  "Cancelled": "ملغى",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
