@@ -93,6 +93,9 @@ function setFilter(name, value) {
 
 $("#category").addEventListener("change", (event) => setFilter("category", event.target.value));
 
+// ---- Sort ----
+$("#sort").addEventListener("change", (event) => setFilter("sort", event.target.value));
+
 // ---- Search: wait until typing stops for 300 ms, so we don't ask the API on every letter ----
 let searchTimer;
 $("#search").addEventListener("input", (event) => {
