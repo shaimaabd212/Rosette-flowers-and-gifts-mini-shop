@@ -31,3 +31,8 @@ html[dir="rtl"] .admin-login__form input { text-align: right; }
 .admin-header .btn--secondary { color: #fff; border-color: var(--color-blush); }
 .admin-header :focus-visible { outline-color: #fff; }
 .table th, .table td { text-align: start; }
+
+/* ===== A1 · Stat cards ===== */
+.stat-card { padding: 20px 24px; border-radius: 20px; background: var(--color-dew); display: grid; gap: 4px; }
+.stat-card:first-child { background: var(--color-blush); }
+.stat-card__value { font-size: 1.9rem; line-height: 1.3; }

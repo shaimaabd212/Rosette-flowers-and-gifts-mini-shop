@@ -108,6 +108,10 @@ const AR = {
   "Orders by status": "الطلبات حسب الحالة",
   "Low stock (under 5)": "مخزون منخفض (أقل من 5)",
   "Recent orders": "أحدث الطلبات",
+
+  // Admin: numbers
+  "Revenue": "الإيرادات",
+  "The dashboard did not load.": "لم يتم تحميل لوحة الإدارة.",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
