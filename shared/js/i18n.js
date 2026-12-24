@@ -88,6 +88,15 @@ const AR = {
 
   // Shop: wrong product
   "Product not found": "المنتج غير موجود",
+
+  // Admin: log in
+  "Admin log in · Rosette": "دخول المدير · روزيت",
+  "Rosette admin": "إدارة روزيت",
+  "Email": "البريد الإلكتروني",
+  "Password": "كلمة المرور",
+  "Go to the shop": "الذهاب إلى المتجر",
+  "This account is not an admin.": "هذا الحساب ليس حساب مدير.",
+  "Please wait…": "لحظة من فضلك…",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */

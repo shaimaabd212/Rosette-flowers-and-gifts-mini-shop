@@ -1,29 +1,44 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Admin · Log in</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n>Admin log in · Rosette</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-      <link rel="stylesheet" href="../shared/css/base.css">
-      <link rel="stylesheet" href="css/admin.css">
-    </head>
-    <body>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+  <script src="../shared/js/i18n.js"></script>
+</head>
+<body>
+  <main class="admin-login">
+    <img class="admin-login__photo" src="../assets/images/hero.jpg" alt="">
+    <div class="admin-login__side">
+      <div class="admin-brand"><img src="../assets/images/logo.svg" alt="" width="56" height="56"><span data-i18n>Rosette admin</span></div>
+      <form id="login-form" class="admin-login__form" novalidate>
+        <h1 data-i18n>Log in</h1>
+        <div class="field">
+          <label for="email" data-i18n>Email</label>
+          <input id="email" type="email" autocomplete="email" dir="ltr" required>
+          <small data-error-for="email"></small>
+        </div>
+        <div class="field">
+          <label for="password" data-i18n>Password</label>
+          <input id="password" type="password" autocomplete="current-password" dir="ltr" required>
+          <small data-error-for="password"></small>
+        </div>
+        <button type="submit" class="btn" data-i18n>Log in</button>
+        <p id="message" role="alert" hidden></p>
+      </form>
+      <a href="../shop/index.html" data-i18n>Go to the shop</a>
+      <button type="button" class="lang-button" data-lang-toggle>العربية</button>
+    </div>
+  </main>
 
-      <main class="container">
-        <h1>Admin login</h1>
-<form id="login-form" novalidate>
-  <div class="field"><label for="email">Email</label><input id="email" type="email" required><small data-error-for="email"></small></div>
-  <div class="field"><label for="password">Password</label><input id="password" type="password" required><small data-error-for="password"></small></div>
-  <button type="submit" class="btn">Log in</button>
-</form>
-<p id="message" hidden></p>
-      </main>
-
-      <!-- Order matters: config → api → ui → this page's script -->
-      <script src="../shared/js/config.js"></script>
-      <script src="../shared/js/api.js"></script>
-      <script src="../shared/js/ui.js"></script>
-      <script src="js/login.js"></script>
-    </body>
-    </html>
+  <!-- Order matters: config → api → ui → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// MODULE A1 · Dashboard  ·  Owner: [name]
+// MODULE A1 · Dashboard  ·  Owner: Yasmina
 // Admin · Log in
 
 // ✅ WORKED EXAMPLE: same pattern as shop/login.js + an admin check.
@@ -8,7 +8,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = $("button[type=submit]", form);
   showFieldErrors(form);
-  setLoading(button, true);
+  setLoading(button, true, t("Please wait…"));
 
   try {
     const { user, token } = await api("/auth/login", {
@@ -16,7 +16,7 @@ form.addEventListener("submit", async (event) => {
       body: { email: $("#email").value, password: $("#password").value },
     });
     if (user.role !== "admin") {
-      showMessage($("#message"), "This account is not an admin.", "error");
+      showMessage($("#message"), t("This account is not an admin."), "error");
       return;
     }
     auth.save({ user, token });
