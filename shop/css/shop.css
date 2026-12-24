@@ -76,3 +76,6 @@ html[lang="ar"] .product-card__name { line-height: 1.6; }
 /* English product text inside the Arabic page keeps its own punctuation order */
 .product-card__name, .product-detail__name, .product-detail__description { unicode-bidi: plaintext; }
 html[dir="rtl"] :is(.product-card__name, .product-detail__name, .product-detail__description) { text-align: right; }
+
+.product-card__badge { position: absolute; inset-block-start: 14px; inset-inline-start: 14px; padding: 4px 14px; border-radius: 999px;
+                       background: var(--color-text); color: #fff; font-weight: 700; font-size: .95rem; }

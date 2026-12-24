@@ -35,6 +35,13 @@ function productCard(product) {
   price.textContent = priceText(product.price);
 
   card.append(image, name, category, price);
+
+  if (Number(product.stock) < 1) {
+    const badge = document.createElement("span");
+    badge.className = "product-card__badge";
+    badge.textContent = t("Out of stock");
+    card.append(badge);
+  }
   return card;
 }
 

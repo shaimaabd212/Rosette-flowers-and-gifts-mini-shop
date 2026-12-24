@@ -65,6 +65,9 @@ const AR = {
   "Loading…": "جارٍ التحميل…",
   "No products found. Try another word or category.": "لا توجد منتجات. جرّب كلمة أو تصنيفًا آخر.",
   "The products did not load.": "لم يتم تحميل المنتجات.",
+
+  // Stock
+  "Out of stock": "نفد من المخزون",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
