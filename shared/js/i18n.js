@@ -119,6 +119,10 @@ const AR = {
   "Shipped": "تم الشحن",
   "Delivered": "تم التسليم",
   "Cancelled": "ملغى",
+
+  // Admin: low stock
+  "All products have enough stock.": "مخزون كل المنتجات كافٍ.",
+  "{stock} left": "بقي {stock}",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */

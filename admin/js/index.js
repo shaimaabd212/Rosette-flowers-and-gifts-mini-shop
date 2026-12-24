@@ -43,12 +43,28 @@ function renderOrdersByStatus(counts = {}) {
   }));
 }
 
+/** Products with fewer than 5 left. Each name opens the edit form. */
+function renderLowStock(products = []) {
+  if (!products.length) {
+    $("#low-stock").replaceChildren(element("li", "", t("All products have enough stock.")));
+    return;
+  }
+  $("#low-stock").replaceChildren(...products.map((product) => {
+    const item = document.createElement("li");
+    const link = element("a", "", product.name);
+    link.href = "product-form.html?id=" + encodeURIComponent(product.id);
+    item.append(link, element("strong", "low-stock__count", t("{stock} left", { stock: product.stock })));
+    return item;
+  }));
+}
+
 async function loadDashboard() {
   showMessage(messageBox, t("Loading…"), "info");
   try {
     const stats = await api("/admin/stats");
     renderStatCards(stats);
     renderOrdersByStatus(stats.orders_by_status);
+    renderLowStock(stats.low_stock);
     $("#details").hidden = false;
     showMessage(messageBox, "");
   } catch (error) {
