@@ -7,7 +7,7 @@
 **Fresh flowers, wrapped gifts**<br>
 زهور نضرة، وهدايا مغلّفة
 
-[Team](#team-and-task-division) &nbsp;|&nbsp; [Getting started](#getting-started) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [API](#api)
+[Pages](#pages) &nbsp;|&nbsp; [Team](#team-and-task-division) &nbsp;|&nbsp; [Getting started](#getting-started) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [API](#api)
 
 </div>
 
@@ -20,8 +20,21 @@ A product added in the dashboard appears in the shop, and an order placed in the
 
 This is a group project for the Front-End Development course.
 
+## Pages
+
+| Home, English | Home, Arabic |
+| :---: | :---: |
+| <img src="assets/images/screenshots/home-english.jpg" alt="Home page in English"> | <img src="assets/images/screenshots/home-arabic.jpg" alt="Home page in Arabic"> |
+
+| Shop, Arabic | Admin dashboard, English |
+| :---: | :---: |
+| <img src="assets/images/screenshots/shop-arabic.jpg" alt="Product list in Arabic"> | <img src="assets/images/screenshots/dashboard-english.jpg" alt="Admin dashboard in English"> |
+
+The products, orders and numbers in the last two pictures are sample data.
+
 ## Contents
 
+- [Pages](#pages)
 - [Team and task division](#team-and-task-division)
 - [Technologies](#technologies)
 - [Folder structure](#folder-structure)
