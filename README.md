@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/logo.svg" alt="Rosette logo: a gift box tied with a flower" width="130">
+<img src="assets/images/rosette-banner.svg" alt="Rosette: flowers, gifts and plants shop" width="100%">
 
 # Rosette | روزيت
 
