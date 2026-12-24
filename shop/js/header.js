@@ -1,4 +1,4 @@
-// MODULE S2 · Accounts (header login state)  ·  Owner: Shaima
+// MODULE S2 · Accounts (header login state) + S3 · Cart (header cart count)  ·  Owner: Shaima
 // Runs on EVERY shop page: shows "Log in" or "Hi, name · Log out" in the header.
 // Load it after ui.js and before the page's own script.
 
@@ -52,5 +52,23 @@ async function checkLogin() {
   renderAuthArea(); // draw again with the fresh information
 }
 
+/** Write the number in the header: "Cart (3)". Cart pages call this after every change. */
+function setCartCount(count) {
+  const el = $("#cart-count");
+  if (el) el.textContent = Number(count) || 0;
+}
+
+/** Ask the API how many items are in the cart: GET /cart */
+async function loadCartCount() {
+  if (!auth.isLoggedIn() || !$("#cart-count")) return; // logged out → stays 0
+  try {
+    const cart = await api("/cart");
+    setCartCount(cart.count);
+  } catch (error) {
+    // The count is only extra information → no error message in the header
+  }
+}
+
 renderAuthArea(); // 1. draw right away from localStorage (fast, no waiting)
 checkLogin();     // 2. then confirm with the server in the background
+loadCartCount();  // 3. and show how many items are in the cart
