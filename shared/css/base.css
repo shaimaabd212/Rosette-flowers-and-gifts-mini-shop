@@ -15,7 +15,8 @@
   --color-dew: #dce8dc;
   --radius: 10px;
   --space: 16px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Mulish", system-ui, sans-serif;
+  --font-heading: "Yeseva One", Georgia, serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,3 +48,4 @@ label { display: block; font-weight: 600; margin-bottom: 4px; }
                text-decoration: underline; cursor: pointer; }
 .link-button:disabled { opacity: .6; cursor: wait; }
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+h1, h2 { font-family: var(--font-heading); font-weight: 400; line-height: 1.15; }
