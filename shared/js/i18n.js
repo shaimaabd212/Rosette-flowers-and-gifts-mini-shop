@@ -77,6 +77,10 @@ const AR = {
   // Shop: price range
   "Price from": "السعر من",
   "Price to": "السعر إلى",
+
+  // Shop: product page
+  "Product · Rosette": "المنتج · روزيت",
+  "Back to all products": "العودة إلى كل المنتجات",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
