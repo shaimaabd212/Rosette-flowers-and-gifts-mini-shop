@@ -36,6 +36,16 @@ const AR = {
   "Plants": "نباتات",
   "Gift boxes": "علب هدايا",
   "Greeting cards": "بطاقات تهنئة",
+
+  // Home page: how to order
+  "Pink roses in a metal bucket": "ورود وردية في دلو معدني",
+  "How to order": "كيف تطلب؟",
+  "Choose": "اختر",
+  "Add flowers and gifts to your cart.": "أضف الزهور والهدايا إلى سلتك.",
+  "Order": "اطلب",
+  "Enter your address and place the order.": "اكتب عنوانك وأكّد الطلب.",
+  "Follow": "تابع",
+  "See the status of your order in My orders.": "شاهد حالة طلبك في صفحة طلباتي.",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
