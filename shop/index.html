@@ -42,6 +42,14 @@
           <option value="name" data-i18n>Name</option>
         </select>
       </div>
+      <div class="filters__field filters__field--price">
+        <label for="min-price" data-i18n>Price from</label>
+        <input id="min-price" type="number" min="0" step="1" inputmode="numeric">
+      </div>
+      <div class="filters__field filters__field--price">
+        <label for="max-price" data-i18n>Price to</label>
+        <input id="max-price" type="number" min="0" step="1" inputmode="numeric">
+      </div>
     </form>
 
     <p id="status" class="message message--info" role="status" hidden></p>

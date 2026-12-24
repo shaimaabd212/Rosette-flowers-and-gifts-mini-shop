@@ -84,3 +84,5 @@ html[dir="rtl"] :is(.product-card__name, .product-detail__name, .product-detail_
 .pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; margin: 40px 0 24px; }
 .pagination .btn { min-height: 48px; padding: 8px 24px; border: 2px solid var(--color-primary); color: var(--color-primary); font-weight: 700; }
 .pagination .btn:disabled { border-color: #c9cfc5; color: #6a7167; opacity: 1; cursor: not-allowed; }
+
+.filters__field--price { flex: 0 1 140px; }

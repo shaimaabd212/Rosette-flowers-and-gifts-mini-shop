@@ -120,6 +120,10 @@ function setFilter(name, value) {
 
 $("#category").addEventListener("change", (event) => setFilter("category", event.target.value));
 
+// ---- Price range ----
+$("#min-price").addEventListener("change", (event) => setFilter("min_price", event.target.value));
+$("#max-price").addEventListener("change", (event) => setFilter("max_price", event.target.value));
+
 // ---- Sort ----
 $("#sort").addEventListener("change", (event) => setFilter("sort", event.target.value));
 

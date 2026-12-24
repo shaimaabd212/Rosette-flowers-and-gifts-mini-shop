@@ -73,6 +73,10 @@ const AR = {
   "Previous": "السابق",
   "Next": "التالي",
   "Page {page} of {last}": "صفحة {page} من {last}",
+
+  // Shop: price range
+  "Price from": "السعر من",
+  "Price to": "السعر إلى",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
