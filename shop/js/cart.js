@@ -7,6 +7,7 @@ const message = $("#message");
 const emptyCart = $("#empty-cart");
 const cartBox = $("#cart");
 const itemList = $("#cart-items");
+const clearButton = $("#clear-cart");
 
 /** <tag class="…">text</tag>. textContent keeps API text safe. */
 function element(tag, className, text = "") {
@@ -78,6 +79,7 @@ function renderCart(cart) {
   const hasItems = cart.items.length > 0;
   emptyCart.hidden = hasItems; // no items → show the "empty" message
   cartBox.hidden = !hasItems;  // items → show the list and the total
+  clearButton.hidden = !hasItems;
 
   itemList.replaceChildren(...cart.items.map(cartRow)); // one row per item
   $("#cart-total").textContent = formatPrice(cart.total);
@@ -88,6 +90,7 @@ async function changeCart(path, options) {
   const clicked = document.activeElement?.getAttribute("aria-label"); // to put the keyboard focus back
   showMessage(message, "");
   cartBox.inert = true; // no more clicks until the API answers (shop.css fades it)
+  clearButton.disabled = true;
 
   try {
     renderCart(await api(path, options));
@@ -97,6 +100,7 @@ async function changeCart(path, options) {
     message.scrollIntoView({ block: "center" });
   } finally {
     cartBox.inert = false;
+    clearButton.disabled = false;
     // The rows are new elements: focus the same button again, or the title if it is gone or disabled
     const again = $$("button", cartBox).find((b) => b.getAttribute("aria-label") === clicked && !b.disabled);
     (again ?? $(".page-title")).focus({ preventScroll: true });
@@ -115,5 +119,10 @@ async function loadCart() {
     showMessage(message, "Your cart did not load. " + error.message, "error");
   }
 }
+
+// "Empty cart": ask first, because it can't be undone. DELETE /cart → the full (empty) cart
+clearButton.addEventListener("click", () => {
+  if (confirm("Remove all items from your cart?")) changeCart("/cart", { method: "DELETE" });
+});
 
 if (auth.isLoggedIn()) loadCart();

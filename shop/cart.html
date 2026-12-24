@@ -22,7 +22,10 @@
   </header>
 
   <main class="container">
-    <h1 class="page-title" tabindex="-1">Your cart</h1>
+    <div class="page-head">
+      <h1 class="page-title" tabindex="-1">Your cart</h1>
+      <button type="button" id="clear-cart" class="btn btn--outline-danger" hidden>Empty cart</button>
+    </div>
 
     <!-- "Loading…" and errors -->
     <p id="message" role="status" hidden></p>
