@@ -62,7 +62,8 @@ The structure comes from the course starter template. Folders must not be rename
 │   └── js/
 │       ├── config.js           # API_BASE for our group
 │       ├── api.js              # api(), auth, page guards
-│       └── ui.js               # $, formatPrice, messages
+│       ├── ui.js               # $, formatPrice, messages
+│       └── i18n.js             # Arabic and English
 ├── shop/                       # Customer portal
 │   ├── index.html              # Product list (Yasmina)
 │   ├── product.html            # One product (Yasmina, cart part: Shaima)
@@ -74,6 +75,7 @@ The structure comes from the course starter template. Folders must not be rename
 │   ├── css/
 │   │   └── shop.css
 │   └── js/                     # One file per page
+│       ├── header.js           # Login state in the header (Shaima)
 │       ├── index.js
 │       ├── product.js
 │       ├── cart.js
@@ -103,7 +105,7 @@ The structure comes from the course starter template. Folders must not be rename
         └── customers.js
 ```
 
-Every page loads its scripts in this order: `config.js`, `api.js`, `ui.js`, then the page's own file.
+Every page loads `i18n.js` in its `<head>`. At the end of the page, scripts load in this order: `config.js`, `api.js`, `ui.js`, then the page's own file. Shop pages load `header.js` before their own file.
 
 ## Getting started
 
@@ -169,14 +171,14 @@ The team agreed on a soft floral palette of blush pink, leaf green and cream. Th
 
 | Token | Colour | Use |
 | --- | --- | --- |
-| `--color-cream` | `#FBF6EE` | Page background |
+| `--color-bg` | `#FBF6EE` | Page background |
 | `--color-blush` | `#F6D5D9` | Shop header and image backgrounds |
-| `--color-leaf` | `#2F5D43` | Main buttons, links and admin header |
+| `--color-primary` | `#2F5D43` | Main buttons, links and admin header |
 | `--color-dew` | `#DCE8DC` | Success messages and light panels |
-| `--color-rose` | `#A8324F` | Errors, delete buttons and low stock |
-| `--color-ink` | `#2A3029` | Text |
+| `--color-danger` | `#A8324F` | Errors, delete buttons and low stock |
+| `--color-text` | `#2A3029` | Text |
 
-The identity covers English and Arabic. Arabic pages use `<html lang="ar" dir="rtl">`, so the layout runs from right to left.
+The site has an Arabic and English button. `shared/js/i18n.js` translates the page and sets its direction. To add a text, mark it with `data-i18n` and add its Arabic line to the list in that file.
 
 | Language | Name | Headings | All other text |
 | --- | --- | --- | --- |
