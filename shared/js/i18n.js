@@ -30,6 +30,12 @@ const AR = {
   "Shop now": "تسوّق الآن",
   "Rosette, flowers and gifts": "روزيت، زهور وهدايا",
   "Admin log in": "دخول المدير",
+
+  // Home page: categories
+  "Bouquets": "باقات",
+  "Plants": "نباتات",
+  "Gift boxes": "علب هدايا",
+  "Greeting cards": "بطاقات تهنئة",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
