@@ -53,3 +53,10 @@
                          color: var(--color-danger); font-weight: 700; font-size: 1.2rem; display: grid; place-items: center; }
 .home-steps li strong { font-size: 1.2rem; }
 .home-steps li span { color: var(--color-muted); }
+
+/* ===== S1 · Catalogue filters ===== */
+.filters { gap: 16px; margin: 24px 0 32px; }
+.filters__field { flex: 1 1 180px; }
+.filters__field--wide { flex: 2 1 280px; }
+.filters input, .filters select { width: 100%; min-height: 48px; background: var(--color-surface); color: var(--color-text);
+                                  border-color: #8a9186; }

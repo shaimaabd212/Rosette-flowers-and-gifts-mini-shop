@@ -1,44 +1,59 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Products</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/shop.css">
-      </head>
-      <body>
-        <header class="site-header">
-  <a href="index.html" class="logo">[Shop name]</a>
-  <nav aria-label="Main">
-    <a href="index.html">Products</a>
-    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-    <a href="orders.html">My orders</a>
-    <span id="auth-area" class="auth-area"></span>
-  </nav>
-</header>
-        <main class="container">
-          <h1>Products</h1>
-  <form id="filters" class="filters">
-    <input id="search" type="search" placeholder="Search…" aria-label="Search">
-    <select id="category" aria-label="Category"><option value="">All categories</option></select>
-    <select id="sort" aria-label="Sort">
-      <option value="newest">Newest</option>
-      <option value="price_asc">Price: low to high</option>
-      <option value="price_desc">Price: high to low</option>
-      <option value="name">Name</option>
-    </select>
-  </form>
-  <p id="status" class="message message--info" hidden></p>
-  <div id="products" class="product-grid"></div>
-  <nav id="pagination" class="pagination"></nav>
-        </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n>Flowers and gifts · Rosette</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+  <script src="../shared/js/i18n.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="../index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="40" height="40"><span data-i18n>Rosette</span></a>
+    <nav aria-label="Main menu" data-i18n-label="Main menu">
+      <a href="index.html" data-i18n>Products</a>
+      <a href="cart.html"><span data-i18n>Cart</span> (<span id="cart-count">0</span>)</a>
+      <a href="orders.html" data-i18n>My orders</a>
+      <span id="auth-area" class="auth-area"></span>
+      <button type="button" class="lang-button" data-lang-toggle>العربية</button>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/header.js"></script>
-        <script src="js/index.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <h1 data-i18n>Flowers and gifts</h1>
+
+    <form id="filters" class="filters">
+      <div class="filters__field filters__field--wide">
+        <label for="search" data-i18n>Search</label>
+        <input id="search" type="search" placeholder="Bouquet, plant, card" data-i18n-placeholder="Bouquet, plant, card">
+      </div>
+      <div class="filters__field">
+        <label for="category" data-i18n>Category</label>
+        <select id="category"><option value="" data-i18n>All categories</option></select>
+      </div>
+      <div class="filters__field">
+        <label for="sort" data-i18n>Sort by</label>
+        <select id="sort">
+          <option value="newest" data-i18n>Newest</option>
+          <option value="price_asc" data-i18n>Price: low to high</option>
+          <option value="price_desc" data-i18n>Price: high to low</option>
+          <option value="name" data-i18n>Name</option>
+        </select>
+      </div>
+    </form>
+
+    <p id="status" class="message message--info" role="status" hidden></p>
+    <div id="products" class="product-grid"></div>
+    <nav id="pagination" class="pagination" aria-label="Pages" data-i18n-label="Pages"></nav>
+  </main>
+
+  <!-- Order matters: config → api → ui → header → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

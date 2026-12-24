@@ -46,6 +46,20 @@ const AR = {
   "Enter your address and place the order.": "اكتب عنوانك وأكّد الطلب.",
   "Follow": "تابع",
   "See the status of your order in My orders.": "شاهد حالة طلبك في صفحة طلباتي.",
+
+  // Shop: catalogue
+  "Flowers and gifts · Rosette": "زهور وهدايا · روزيت",
+  "Flowers and gifts": "زهور وهدايا",
+  "Search": "بحث",
+  "Bouquet, plant, card": "باقة، نبتة، بطاقة",
+  "Category": "التصنيف",
+  "All categories": "كل التصنيفات",
+  "Sort by": "ترتيب حسب",
+  "Newest": "الأحدث",
+  "Price: low to high": "السعر: من الأقل إلى الأعلى",
+  "Price: high to low": "السعر: من الأعلى إلى الأقل",
+  "Name": "الاسم",
+  "Pages": "الصفحات",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
