@@ -16,7 +16,31 @@ function element(tag, className, text = "") {
   return el;
 }
 
-/** One row: photo, name, price, quantity, subtotal. item = { product_id, quantity, subtotal, product } */
+/** A small button. label = the full text for screen readers, e.g. "Remove Rose bouquet". */
+function rowButton(className, text, label, onClick) {
+  const button = element("button", className, text);
+  button.type = "button";
+  button.setAttribute("aria-label", label);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+/** The "− 2 +" box. Each click sends the new quantity to the API. */
+function quantityBox(item, name) {
+  const stock = item.product?.stock ?? 0;
+  const change = (quantity) => changeCart("/cart/" + item.product_id, { method: "PATCH", body: { quantity } });
+
+  const minus = rowButton("quantity__button", "−", "One less " + name, () => change(item.quantity - 1));
+  const plus = rowButton("quantity__button", "+", "One more " + name, () => change(item.quantity + 1));
+  minus.disabled = item.quantity <= 1;    // to go to 0, use "Remove"
+  plus.disabled = item.quantity >= stock; // no more in stock
+
+  const box = element("div", "quantity");
+  box.append(minus, element("span", "quantity__value", item.quantity), plus);
+  return box;
+}
+
+/** One row: photo, name, price, quantity, subtotal, Remove. item = { product_id, quantity, subtotal, product } */
 function cartRow(item) {
   const product = item.product ?? {}; // the admin may have deleted the product
   const name = product.name ?? "Product #" + item.product_id;
@@ -39,8 +63,10 @@ function cartRow(item) {
   row.append(
     image,
     info,
-    element("span", "cart-item__quantity", "Quantity: " + item.quantity),
+    quantityBox(item, name),
     element("strong", "cart-item__subtotal", formatPrice(item.subtotal)),
+    rowButton("link-button cart-item__remove", "Remove", "Remove " + name,
+      () => changeCart("/cart/" + item.product_id, { method: "DELETE" })),
   );
   return row;
 }
@@ -55,6 +81,26 @@ function renderCart(cart) {
 
   itemList.replaceChildren(...cart.items.map(cartRow)); // one row per item
   $("#cart-total").textContent = formatPrice(cart.total);
+}
+
+/** Send one change to the API. The answer is the full cart → draw it again. */
+async function changeCart(path, options) {
+  const clicked = document.activeElement?.getAttribute("aria-label"); // to put the keyboard focus back
+  showMessage(message, "");
+  cartBox.inert = true; // no more clicks until the API answers (shop.css fades it)
+
+  try {
+    renderCart(await api(path, options));
+  } catch (error) {
+    if (error.status === 401) requireLogin(); // the login expired
+    showMessage(message, error.message, "error"); // e.g. not enough stock
+    message.scrollIntoView({ block: "center" });
+  } finally {
+    cartBox.inert = false;
+    // The rows are new elements: focus the same button again, or the title if it is gone or disabled
+    const again = $$("button", cartBox).find((b) => b.getAttribute("aria-label") === clicked && !b.disabled);
+    (again ?? $(".page-title")).focus({ preventScroll: true });
+  }
 }
 
 /** GET /cart */
