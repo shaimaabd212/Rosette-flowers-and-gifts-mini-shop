@@ -217,3 +217,13 @@ html[dir="rtl"] :is(.product-card__name, .product-detail__name, .product-detail_
 .order__line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 16px 20px; }
 .order__date { color: var(--color-muted); }
 .order__total { margin-inline-start: auto; }
+.order__line { border-radius: 20px; cursor: pointer; }
+.order__line::before { content: "▸"; color: var(--color-primary); } /* closed */
+.order[open] .order__line::before { content: "▾"; }                 /* open */
+.order__line::-webkit-details-marker { display: none; }             /* hide Safari's own arrow */
+.order__details { margin: 0 20px; padding: 16px 0; border-top: 1px solid var(--color-border); }
+.order__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.order__item { display: flex; justify-content: space-between; gap: 16px; }
+.order__item-name { min-width: 0; overflow-wrap: anywhere; }
+.order__item-price { white-space: nowrap; }
+.order__address { margin: 16px 0 0; color: var(--color-muted); overflow-wrap: anywhere; }
