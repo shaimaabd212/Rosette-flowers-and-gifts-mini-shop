@@ -1,17 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>[Rosette]</title>
+  <title>Rosette</title>
   <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="shop/css/shop.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
 </head>
 <body>
-  <main class="container">
-    <h1>[Rosette]</h1>
-    <p><a class="btn" href="shop/index.html">Open the shop</a>
-       <a class="btn btn--secondary" href="admin/login.html">Admin dashboard</a></p>
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="" width="40" height="40">Rosette</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop/index.html">Shop</a>
+      <a href="shop/login.html">Log in</a>
+    </nav>
+  </header>
+  <main>
+    <section class="home-hero">
+      <h1>Rosette</h1>
+      <a class="btn" href="shop/index.html">Open the shop</a>
+      <a class="btn btn--secondary" href="admin/login.html">Admin dashboard</a>
+    </section>
   </main>
 </body>
 </html>
