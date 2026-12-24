@@ -17,3 +17,8 @@
 @media (max-width: 600px) {
   .site-header { padding: 12px var(--space); }
 }
+
+/* ===== S1 · Rosette header ===== */
+.site-header { background: var(--color-blush); border-bottom: 0; }
+.site-header .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-heading);
+                     font-weight: 400; font-size: 1.7rem; color: var(--color-primary); }
