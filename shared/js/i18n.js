@@ -21,6 +21,15 @@ const AR = {
   "Main menu": "القائمة الرئيسية",
   "Hi,": "مرحبًا،",
   "Logging out…": "جارٍ تسجيل الخروج…",
+
+  // Home page
+  "Rosette": "روزيت",
+  "Buckets of fresh flowers outside a flower shop": "دلاء زهور طازجة أمام متجر زهور",
+  "Fresh flowers, wrapped gifts": "زهور نضرة، وهدايا مغلّفة",
+  "Choose a bouquet, a plant or a gift box, and add a greeting card.": "اختر باقة أو نبتة أو علبة هدية، وأضف بطاقة تهنئة.",
+  "Shop now": "تسوّق الآن",
+  "Rosette, flowers and gifts": "روزيت، زهور وهدايا",
+  "Admin log in": "دخول المدير",
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */

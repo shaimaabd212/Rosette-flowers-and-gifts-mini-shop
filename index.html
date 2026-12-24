@@ -3,33 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rosette</title>
+  <title data-i18n>Rosette</title>
   <link rel="stylesheet" href="shared/css/base.css">
   <link rel="stylesheet" href="shop/css/shop.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+  <script src="shared/js/i18n.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="" width="40" height="40">Rosette</a>
-    <nav aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="shop/index.html">Shop</a>
-      <a href="shop/login.html">Log in</a>
+    <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="" width="40" height="40"><span data-i18n>Rosette</span></a>
+    <nav aria-label="Main menu" data-i18n-label="Main menu">
+      <a href="index.html" data-i18n>Home</a>
+      <a href="shop/index.html" data-i18n>Shop</a>
+      <a href="shop/login.html" data-i18n>Log in</a>
+      <button type="button" class="lang-button" data-lang-toggle>العربية</button>
     </nav>
   </header>
+
   <main>
     <section class="home-hero">
-      <img class="home-hero__photo" src="assets/images/hero.jpg" alt="Buckets of roses and other fresh flowers outside a flower shop">
+      <img class="home-hero__photo" src="assets/images/hero.jpg" alt="Buckets of fresh flowers outside a flower shop"
+           data-i18n-alt="Buckets of fresh flowers outside a flower shop">
       <div class="home-hero__card">
-        <h1>Fresh flowers, wrapped gifts</h1>
-        <p>Choose a bouquet, a plant or a gift box, and add a greeting card.</p>
-        <a class="btn" href="shop/index.html">Shop now</a>
+        <h1 data-i18n>Fresh flowers, wrapped gifts</h1>
+        <p data-i18n>Choose a bouquet, a plant or a gift box, and add a greeting card.</p>
+        <a class="btn" href="shop/index.html" data-i18n>Shop now</a>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
-    <span>Rosette, flowers and gifts</span>
-    <a href="admin/login.html">Admin log in</a>
+    <span data-i18n>Rosette, flowers and gifts</span>
+    <a href="admin/login.html" data-i18n>Admin log in</a>
   </footer>
 </body>
 </html>
