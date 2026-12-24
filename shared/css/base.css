@@ -49,3 +49,11 @@ label { display: block; font-weight: 600; margin-bottom: 4px; }
 .link-button:disabled { opacity: .6; cursor: wait; }
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 h1, h2 { font-family: var(--font-heading); font-weight: 400; line-height: 1.15; }
+
+/* ===== Arabic: <html lang="ar" dir="rtl"> is set by i18n.js ===== */
+html[lang="ar"] { --font: "Almarai", Tahoma, sans-serif; --font-heading: "Yeseva One", "Aref Ruqaa", serif; }
+html[lang="ar"] h1, html[lang="ar"] h2 { font-weight: 700; line-height: 1.4; }
+
+/* Button that changes the language */
+.lang-button { min-height: 40px; padding: 4px 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent;
+               color: inherit; font: 700 1rem "Mulish", "Almarai", sans-serif; cursor: pointer; }
