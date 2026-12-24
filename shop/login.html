@@ -1,39 +1,62 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Log in</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in · Rosette</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-      <link rel="stylesheet" href="../shared/css/base.css">
-      <link rel="stylesheet" href="css/shop.css">
-    </head>
-    <body>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <a href="../index.html" class="logo"><img src="../assets/images/logo.svg" alt="" width="40" height="40"><span>Rosette</span></a>
+    <nav aria-label="Main menu">
+      <a href="index.html">Shop</a>
+      <!-- header.js writes "Log in" or "Hi, name · Log out" here -->
+      <span id="auth-area" class="auth-area"></span>
+      <a href="register.html">Register</a>
+    </nav>
+  </header>
 
-      <main class="container">
+  <main class="container">
+    <section class="auth-card">
+      <img class="auth-card__photo" src="../assets/images/peach.jpg" alt="Bouquet of peach roses in cream paper">
+
+      <div class="auth-card__body">
         <h1>Log in</h1>
-<form id="login-form" novalidate>
-  <div class="field">
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" required>
-    <small data-error-for="email"></small>
-  </div>
-  <div class="field">
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required>
-    <small data-error-for="password"></small>
-  </div>
-  <button type="submit" class="btn">Log in</button>
-</form>
-<p id="message" hidden></p>
-<p>No account? <a href="register.html">Create one</a></p>
-      </main>
 
-      <!-- Order matters: config → api → ui → this page's script -->
-      <script src="../shared/js/config.js"></script>
-      <script src="../shared/js/api.js"></script>
-      <script src="../shared/js/ui.js"></script>
-      <script src="js/header.js"></script>
-      <script src="js/login.js"></script>
-    </body>
-    </html>
+        <!-- Errors that belong to no field, e.g. "Cannot reach the API" -->
+        <p id="message" role="alert" hidden></p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+            <small id="email-error" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error" required>
+            <small id="password-error" data-error-for="password"></small>
+          </div>
+
+          <button type="button" id="show-password" class="link-button">Show password</button>
+          <button type="submit" class="btn">Log in</button>
+        </form>
+
+        <p class="auth-card__switch">New here? <a href="register.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order matters: config → api → ui → header → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
