@@ -71,3 +71,14 @@ html[dir="rtl"] .admin-login__form input { text-align: right; }
 #categories-table .btn { background: white; margin-right: 8px; }
 #categories-table .rename { color: #2e5d43; border: 1px solid #2e5d43; }
 #categories-table .delete { color: #a8324a; border: 1px solid #a8324a; }
+
+/* Products page */
+.low-stock { background: #fbe4e8; }
+
+#products-table .btn { background: white; color: #2e5d43;
+  border: 1px solid #2e5d43; }
+#products-table button.btn { color: #a8324a; border-color: #a8324a; }
+
+@media (max-width: 600px) {
+  #products-table { display: block; overflow-x: auto; }
+}
