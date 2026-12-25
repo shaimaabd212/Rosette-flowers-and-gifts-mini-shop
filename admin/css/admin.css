@@ -63,3 +63,11 @@ html[dir="rtl"] .admin-login__form input { text-align: right; }
               padding: 14px 18px; border-radius: 14px; background: var(--color-dew); }
 .demo-login p { margin: 0; }
 .admin-login__form .demo-login .btn { width: auto; border: 2px solid var(--color-primary); color: var(--color-primary); }
+
+/* Categories page */
+#category-form { display: flex; gap: 12px; }
+#category-name { max-width: 320px; }
+
+#categories-table .btn { background: white; margin-right: 8px; }
+#categories-table .rename { color: #2e5d43; border: 1px solid #2e5d43; }
+#categories-table .delete { color: #a8324a; border: 1px solid #a8324a; }

@@ -1,9 +1,78 @@
-// MODULE A3 · Categories & customers  ·  Owner: [name]
-// Admin · Categories
+// MODULE A3 · Categories & customers  ·  Owner: Shora
 requireAdmin();
-    // TODO 1  GET /categories                     → table: name, slug, products_count
-    // TODO 2  Add:    POST /categories { name }   (422 if the name exists)
-    // TODO 3  Rename: PUT /categories/{id} { name }   (inline edit or prompt())
-    // TODO 4  Delete: confirm() → DELETE /categories/{id}  (products stay, without a category)
 
+const table = $("#categories-table");
+const message = $("#message");
+message.hidden = false;
+
+// Show the list
+async function loadCategories() {
+  message.textContent = "Loading...";
+  try {
+    const categories = await api("/categories");
+    table.textContent = ""; // empty the old table
+    addTitles();
+    const body = table.createTBody();
+    categories.forEach((category) => addRow(body, category));
+    message.textContent = categories.length ? "" : "No categories yet.";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+// Make the titles
+function addTitles() {
+  const row = table.createTHead().insertRow();
+  ["Name", "Slug", "Products", "Actions"].forEach((title) => {
+    const th = document.createElement("th");
+    th.textContent = title;
+    row.append(th);
+  });
+}
+
+// Make one row
+function addRow(body, category) {
+  const row = body.insertRow();
+  row.insertCell().textContent = category.name;
+  row.insertCell().textContent = category.slug;
+  row.insertCell().textContent = category.products_count;
+  const cell = row.insertCell();
+  addButton(cell, "Rename", () => {
+    const name = prompt("New name:", category.name);
+    if (name) send(`/categories/${category.id}`, "PUT", { name });
+  });
+  addButton(cell, "Delete", () => {
+    const yes = confirm(`Delete ${category.name}?`);
+    if (yes) send(`/categories/${category.id}`, "DELETE");
+  });
+}
+
+// Make one button
+function addButton(cell, text, action) {
+  const button = document.createElement("button");
+  button.textContent = text;
+  button.className = "btn " + text.toLowerCase();
+  button.addEventListener("click", action);
+  cell.append(button);
+}
+
+// Send a change to the server
+async function send(path, method, body) {
+  message.textContent = "Saving...";
+  try {
+    await api(path, { method, body });
+    await loadCategories();
+    message.textContent = "Done!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+// Add button
+$("#category-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  send("/categories", "POST", { name: $("#category-name").value });
+});
+
+loadCategories();
 $("#logout-button")?.addEventListener("click", () => logout("login.html"));
