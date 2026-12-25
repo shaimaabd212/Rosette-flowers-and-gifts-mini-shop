@@ -1,40 +1,44 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin · Categories</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n>Admin · Categories</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/admin.css">
-      </head>
-      <body>
-        <header class="admin-header">
-  <strong>[Shop name] · Admin</strong>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="products.html">Products</a>
-    <a href="categories.html">Categories</a>
-    <a href="orders.html">Orders</a>
-    <a href="customers.html">Customers</a>
-    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
-  </nav>
-</header>
-        <main class="container">
-          <h1>Categories</h1>
-  <form id="category-form" class="inline-form">
-    <input id="category-name" placeholder="New category name" aria-label="Category name" required>
-    <button type="submit" class="btn">Add</button>
-  </form>
-  <small data-error-for="name"></small>
-  <table id="categories-table" class="table"></table>
-  <p id="message" hidden></p>
-        </main>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
+  <script src="../shared/js/i18n.js"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <span class="admin-brand"><img src="../assets/images/logo.svg" alt="" width="40" height="40"><span data-i18n>Rosette admin</span></span>
+    <nav aria-label="Main menu" data-i18n-label="Main menu">
+      <a href="index.html" data-i18n>Dashboard</a>
+      <a href="products.html" data-i18n>Products</a>
+      <a href="categories.html" aria-current="page" data-i18n>Categories</a>
+      <a href="orders.html" data-i18n>Orders</a>
+      <a href="customers.html" data-i18n>Customers</a>
+      <button type="button" class="lang-button" data-lang-toggle>العربية</button>
+      <button type="button" id="logout-button" class="btn btn--secondary" data-i18n>Log out</button>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/categories.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <h1 data-i18n>Categories</h1>
+    <form id="category-form" class="inline-form">
+      <input id="category-name" placeholder="New category name" aria-label="Category name" required>
+      <button type="submit" class="btn">Add</button>
+    </form>
+    <small data-error-for="name"></small>
+    <table id="categories-table" class="table"></table>
+    <p id="message" hidden></p>
+  </main>
+
+  <!-- Order matters: config → api → ui → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>
