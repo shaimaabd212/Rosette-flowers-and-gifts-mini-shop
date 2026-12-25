@@ -31,7 +31,7 @@ async function loadOrders() {
 // Make the titles
 function addTitles() {
   const row = table.insertRow();
-  ["#", "Customer", "Date", "Items", "Total", "Status"].forEach((title) => {
+  ["Order", "Customer", "Date", "Items", "Status", "Total"].forEach((title) => {
     const th = document.createElement("th");
     th.textContent = title;
     row.append(th);
@@ -47,10 +47,14 @@ function addRow(order) {
   row.insertCell().append(link);
   row.insertCell().textContent = order.user?.name || "Unknown";
   const date = new Date(order.created_at);
-  row.insertCell().textContent = date.toLocaleDateString("en-GB");
+  row.insertCell().textContent = date.toLocaleDateString("en-GB",
+    { day: "numeric", month: "short", year: "numeric" });
   row.insertCell().textContent = order.items_count ?? order.items?.length;
-  row.insertCell().textContent = order.total;
-  row.insertCell().textContent = order.status;
+  const badge = document.createElement("span");
+  badge.textContent = order.status;
+  badge.className = `status-badge ${order.status}`;
+  row.insertCell().append(badge);
+  row.insertCell().textContent = Number(order.total).toFixed(2);
 }
 
 // Previous and Next buttons
