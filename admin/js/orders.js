@@ -1,8 +1,78 @@
-// MODULE A4 · Orders  ·  Owner: [name]
-// Admin · Orders
+// MODULE A4 · Orders  ·  Owner: Shora
 requireAdmin();
-    // TODO 1  GET /admin/orders?status=&page=     → table: #, customer name, date, items count, total, status
-    // TODO 2  Re-load when the status filter changes
-    // TODO 3  Each row links to order.html?id=ID
+const table = $("#orders-table");
+const message = $("#message");
+const filter = $("#status-filter");
+const pages = $("#pagination");
+let page = 1;
 
+function showMessage(text) {
+  message.textContent = text;
+  message.hidden = !text;
+}
+
+// Get the orders and show them
+async function loadOrders() {
+  showMessage("Loading...");
+  try {
+    const url = `/admin/orders?status=${filter.value}&page=${page}`;
+    const result = await api(url);
+    const orders = result.data || result;
+    table.textContent = "";
+    addTitles();
+    orders.forEach(addRow);
+    showPages(result.last_page || 1);
+    showMessage(orders.length ? "" : "No orders found.");
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+// Make the titles
+function addTitles() {
+  const row = table.insertRow();
+  ["#", "Customer", "Date", "Items", "Total", "Status"].forEach((title) => {
+    const th = document.createElement("th");
+    th.textContent = title;
+    row.append(th);
+  });
+}
+
+// Make one row
+function addRow(order) {
+  const row = table.insertRow();
+  const link = document.createElement("a");
+  link.textContent = `#${order.id}`;
+  link.href = `order.html?id=${order.id}`;
+  row.insertCell().append(link);
+  row.insertCell().textContent = order.user?.name || "Unknown";
+  const date = new Date(order.created_at);
+  row.insertCell().textContent = date.toLocaleDateString("en-GB");
+  row.insertCell().textContent = order.items_count ?? order.items?.length;
+  row.insertCell().textContent = order.total;
+  row.insertCell().textContent = order.status;
+}
+
+// Previous and Next buttons
+function showPages(lastPage) {
+  const previous = document.createElement("button");
+  const next = document.createElement("button");
+  previous.textContent = "Previous";
+  next.textContent = "Next";
+  previous.className = next.className = "btn";
+  previous.disabled = page <= 1;
+  next.disabled = page >= lastPage;
+  previous.onclick = () => { page--; loadOrders(); };
+  next.onclick = () => { page++; loadOrders(); };
+  pages.textContent = "";
+  pages.append(previous, ` Page ${page} of ${lastPage} `, next);
+}
+
+// Reload when the status changes
+filter.addEventListener("change", () => {
+  page = 1;
+  loadOrders();
+});
+
+loadOrders();
 $("#logout-button")?.addEventListener("click", () => logout("login.html"));

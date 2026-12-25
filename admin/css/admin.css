@@ -86,3 +86,6 @@ html[dir="rtl"] .admin-login__form input { text-align: right; }
 @media (max-width: 600px) {
   #products-table { display: block; overflow-x: auto; }
 }
+@media (max-width: 600px) {
+  #orders-table { display: block; overflow-x: auto; }
+}
