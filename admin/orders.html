@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap">
   <script src="../shared/js/i18n.js"></script>
 </head>
-<body>
+
+<body class="orders-page">
   <header class="admin-header">
     <span class="admin-brand"><img src="../assets/images/logo.svg" alt="" width="40" height="40"><span data-i18n>Rosette admin</span></span>
     <nav aria-label="Main menu" data-i18n-label="Main menu">
@@ -26,7 +27,8 @@
 
   <main class="container">
     <h1 data-i18n>Orders</h1>
-    <select id="status-filter" aria-label="Filter by status">
+    <label for="status-filter" data-i18n>Status</label>
+    <select id="status-filter">
       <option value="">All statuses</option>
       <option>pending</option><option>paid</option><option>shipped</option><option>delivered</option><option>cancelled</option>
     </select>
@@ -34,7 +36,6 @@
     <nav id="pagination" class="pagination"></nav>
     <p id="message" hidden></p>
   </main>
-
   <!-- Order matters: config → api → ui → this page's script -->
   <script src="../shared/js/config.js"></script>
   <script src="../shared/js/api.js"></script>
