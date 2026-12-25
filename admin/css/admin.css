@@ -89,3 +89,57 @@ html[dir="rtl"] .admin-login__form input { text-align: right; }
 @media (max-width: 600px) {
   #orders-table { display: block; overflow-x: auto; }
 }
+
+/*Order details 
+/* Status colors */
+.status-badge { padding: 4px 10px; border-radius: 20px;
+  text-transform: capitalize; }
+.pending { background: #fbe7b5; }
+.paid { background: #d8e6f3; }
+.shipped { background: #e6dcf2; }
+.delivered { background: #dce8dc; }
+.cancelled { background: #f6d5da; }
+
+/* Order page: text */
+.order-page main { font: 14px Mulish, sans-serif; }
+
+/* Order page: title and layout */
+.order-page main.container { max-width: 960px; padding: 36px 15px; }
+.order-page h1 { font: 32px "Yeseva One", serif; }
+.order-page .badge { font: bold 12px Mulish, sans-serif;
+  margin-left: 12px; vertical-align: middle; }
+.order-page #order-details { display: grid;
+  grid-template-columns: 550fr 353fr; gap: 20px 26px; }
+
+/* Status boxes and buttons */
+.steps, .actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.steps span { flex: 1; padding: 9px; text-align: center;
+  font-weight: bold; text-transform: capitalize;
+  background: #eee5d6; border-radius: 8px; }
+.steps .done { background: #2e5d43; color: white; }
+.actions button { padding: 9px 18px; border-radius: 9px;
+  font: bold 13px Mulish, sans-serif; cursor: pointer; }
+.actions .mark { background: #2e5d43; color: white;
+  border: 2px solid #2e5d43; }
+.actions .cancel { background: none; color: #a8324a;
+  border: 2px solid #a8324a; }
+
+/* Items table and delivery card */
+.items table { width: 100%; background: white; border-spacing: 0;
+  border: 1px solid #eadfcb; border-radius: 12px; overflow: hidden; }
+.items th, .items td { padding: 9px 15px; text-align: left; }
+.items th { background: #f3eadb; }
+.items th:last-child, .items td:last-child { text-align: right; }
+.total { display: flex; justify-content: space-between; }
+.total strong { font-size: 25px; }
+.delivery { background: #dce8dc; padding: 8px 20px;
+  border-radius: 14px; align-self: start; }
+.delivery p { margin: 0 0 12px; font-weight: bold; }
+
+/* Phone */
+@media (max-width: 600px) {
+  .order-page #order-details { grid-template-columns: 1fr; }
+  .order-page #order-details > * { grid-column: 1; min-width: 0; }
+  .items { overflow-x: auto; }
+  .steps, .order-page nav { flex-wrap: wrap; }
+}
