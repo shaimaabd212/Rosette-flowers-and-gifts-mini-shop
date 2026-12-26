@@ -25,15 +25,16 @@
   </header>
 
   <main class="container">
-    <h1 data-i18n>Categories</h1>
-    <form id="category-form" class="inline-form">
-  <input id="category-name" placeholder="New category name" data-i18n-placeholder="New category name"
-         aria-label="Category name" data-i18n-label="Category name" required>
-  <button type="submit" class="btn" data-i18n>Add</button>
+  <h1 data-i18n>Categories</h1>
+<label for="category-name" data-i18n>New category</label>
+<form id="category-form">
+  <input id="category-name" placeholder="Category name" data-i18n-placeholder="Category name" required>
+  <button type="submit" class="btn" data-i18n>Add category</button>
 </form>
-    <small data-error-for="name"></small>
-    <table id="categories-table" class="table"></table>
-    <p id="message" hidden></p>
+<small data-error-for="name"></small>
+<table id="categories-table" class="table"></table>
+<div id="delete-box" hidden></div>
+<p id="message" role="status" hidden></p>
   </main>
 
   <!-- Order matters: config → api → ui → this page's script -->
