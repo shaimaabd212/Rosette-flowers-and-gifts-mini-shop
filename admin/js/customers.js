@@ -39,3 +39,13 @@ function addRow(customer) {
 
 loadCustomers();
 $("#logout-button")?.addEventListener("click", () => logout("login.html"));
+
+
+// Search by name
+$("#customer-search").addEventListener("input", (event) => {
+  const word = event.target.value.trim().toLowerCase();
+  document.querySelectorAll("main table tr").forEach((row) => {
+    if (row.querySelector("th")) return; // keep the titles
+    row.hidden = !row.cells[0].textContent.toLowerCase().includes(word);
+  });
+});

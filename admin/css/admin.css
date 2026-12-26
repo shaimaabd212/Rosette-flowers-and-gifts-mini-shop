@@ -175,3 +175,14 @@ label[for="category-name"] { display: block; margin-bottom: 6px; font-weight: 70
 #delete-box .btn { margin-inline-end: 12px; }
 #delete-box .confirm-delete { background: #a8324a; color: white; border: 2px solid #a8324a; }
 #delete-box .keep { background: white; color: #2e5d43; border: 2px solid #2e5d43; }
+
+
+/* Customers page */
+.customers-page main { font-family: Mulish, Almarai, sans-serif; }
+.customers-page h1 { font-family: "Yeseva One", "Aref Ruqaa", serif; }
+.customers-page label { display: block; margin-bottom: 6px; font-weight: 700; }
+#customer-search { max-width: 330px; margin-bottom: 24px; }
+.customers-page table { background: white; border: 1px solid #eadfcb; border-radius: 16px;
+  border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.customers-page th { background: #f3eadb; }
+.customers-page td:first-child { font-weight: 700; }
