@@ -1,6 +1,4 @@
 // MODULE A2 · Products  ·  Owner: Shora
-
-
 requireAdmin();
 const table = $("#products-table");
 const pages = $("#pagination");
@@ -17,7 +15,7 @@ function make(tag, text) {
 // Get the products and show them
 async function loadProducts() {
   message.hidden = false;
-  message.textContent = "Loading...";
+  message.textContent = t("Loading…");
   try {
     const search = encodeURIComponent($("#search").value);
     const url = `/products?search=${search}&page=${page}&per_page=20`;
@@ -25,10 +23,10 @@ async function loadProducts() {
     table.textContent = ""; // empty the old table
     const head = table.insertRow();
     ["Image", "Name", "Category", "Price", "Stock", "Actions"]
-      .forEach((title) => head.append(make("th", title)));
+      .forEach((title) => head.append(make("th", t(title))));
     result.data.forEach(addRow);
     showPages(result.last_page);
-    message.textContent = result.data.length ? "" : "No products found.";
+    message.textContent = result.data.length ? "" : t("No products found.");
   } catch (error) {
     message.textContent = error.message;
   }
@@ -40,17 +38,17 @@ function addRow(product) {
   if (product.stock < 5) row.className = "low-stock";
   const image = make("img", "");
   image.src = product.image_url;
-  image.alt = product.name;
+  image.alt = t(product.name);
   image.width = 60;
   row.insertCell().append(image);
-  row.insertCell().textContent = product.name;
-  row.insertCell().textContent = product.category?.name || "None";
+  row.insertCell().textContent = t(product.name);
+  row.insertCell().textContent = t(product.category?.name || "None");
   row.insertCell().textContent = product.price;
   row.insertCell().textContent = product.stock;
-  const edit = make("a", "Edit");
+  const edit = make("a", t("Edit"));
   edit.href = `product-form.html?id=${product.id}`;
   edit.className = "btn";
-  const remove = make("button", "Delete");
+  const remove = make("button", t("Delete"));
   remove.className = "btn";
   remove.addEventListener("click", () => deleteProduct(product));
   row.insertCell().append(edit, " ", remove);
@@ -58,7 +56,7 @@ function addRow(product) {
 
 // Delete one product
 async function deleteProduct(product) {
-  if (!confirm(`Delete ${product.name}?`)) return;
+  if (!confirm(t("Delete {name}?", { name: t(product.name) }))) return;
   try {
     await api(`/products/${product.id}`, { method: "DELETE" });
     loadProducts();
@@ -70,15 +68,15 @@ async function deleteProduct(product) {
 
 // Previous and Next buttons
 function showPages(lastPage) {
-  const previous = make("button", "Previous");
-  const next = make("button", "Next");
+  const previous = make("button", t("Previous"));
+  const next = make("button", t("Next"));
   previous.className = next.className = "btn";
   previous.disabled = page <= 1;
   next.disabled = page >= lastPage;
   previous.onclick = () => { page--; loadProducts(); };
   next.onclick = () => { page++; loadProducts(); };
   pages.textContent = "";
-  pages.append(previous, ` Page ${page} of ${lastPage} `, next);
+  pages.append(previous, ` ${t("Page {page} of {last}", { page, last: lastPage })} `, next);
 }
 
 // Search: type a word, then press Enter
