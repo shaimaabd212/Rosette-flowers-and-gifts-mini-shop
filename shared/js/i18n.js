@@ -191,6 +191,14 @@ const AR = {
   "Saving…": "جارٍ الحفظ…",
   "Done!": "تم!",
 
+
+    "New category": "تصنيف جديد",
+  "Add category": "إضافة تصنيف",
+  "Cancel": "إلغاء",
+  "Delete category": "حذف التصنيف",
+  "Keep it": "الإبقاء عليه",
+  "Its {count} products will stay, without a category.": "ستبقى منتجاته ({count}) بدون تصنيف.",
+
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
