@@ -3,75 +3,107 @@ requireAdmin();
 
 const table = $("#categories-table");
 const message = $("#message");
-message.hidden = false;
+const deleteBox = $("#delete-box");
+
+function showMessage(text) {
+  message.textContent = text;
+  message.hidden = !text;
+}
+
+// Make an element and put it inside another
+function make(tag, parent, text = "", style = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = style;
+  parent.append(element);
+  return element;
+}
+
+function makeButton(parent, text, style, action) {
+  const button = make("button", parent, t(text), "btn " + style);
+  button.type = "button";
+  button.addEventListener("click", action);
+  return button;
+}
 
 // Show the list
 async function loadCategories() {
-  message.textContent = t("Loading…");
+  showMessage(t("Loading…"));
   try {
     const categories = await api("/categories");
-    table.textContent = ""; // empty the old table
-    addTitles();
+    table.textContent = "";
+    deleteBox.hidden = true;
+    const titles = table.createTHead().insertRow();
+    ["Name", "Products", "Actions"].forEach((title) => make("th", titles, t(title)));
     const body = table.createTBody();
-    categories.forEach((category) => addRow(body, category));
-    message.textContent = categories.length ? "" : t("No categories yet.");
+    categories.forEach((category) => showRow(body.insertRow(), category));
+    showMessage(categories.length ? "" : t("No categories yet."));
   } catch (error) {
-    message.textContent = error.message;
+    showMessage(error.message);
   }
 }
 
-// Make the titles
-function addTitles() {
-  const row = table.createTHead().insertRow();
-  ["Name", "Slug", "Products", "Actions"].forEach((title) => {
-    const th = document.createElement("th");
-    th.textContent = t(title);
-    row.append(th);
-  });
-}
-
-// Make one row
-function addRow(body, category) {
-  const row = body.insertRow();
-  row.insertCell().textContent = t(category.name);
-  row.insertCell().textContent = category.slug;
+// Normal row
+function showRow(row, category) {
+  row.textContent = "";
+  make("strong", row.insertCell(), t(category.name));
   row.insertCell().textContent = category.products_count;
-  const cell = row.insertCell();
-  addButton(cell, "Rename", () => {
-    const name = prompt(t("New name:"), category.name);
-    if (name) send(`/categories/${category.id}`, "PUT", { name });
-  });
-  addButton(cell, "Delete", () => {
-    const yes = confirm(t("Delete {name}?", { name: t(category.name) }));
-    if (yes) send(`/categories/${category.id}`, "DELETE");
-  });
+  const actions = row.insertCell();
+  makeButton(actions, "Rename", "rename", () => editRow(row, category));
+  makeButton(actions, "Delete", "delete", () => askDelete(category));
 }
 
-// Make one button
-function addButton(cell, text, action) {
-  const button = document.createElement("button");
-  button.textContent = t(text);
-  button.className = "btn " + text.toLowerCase(); // stays English for the CSS
-  button.addEventListener("click", action);
-  cell.append(button);
+// Row while renaming
+function editRow(row, category) {
+  row.textContent = "";
+  const input = make("input", row.insertCell());
+  input.value = category.name;
+  input.setAttribute("aria-label", t("Category name"));
+  row.insertCell().textContent = category.products_count;
+  const actions = row.insertCell();
+  const save = () => {
+    const name = input.value.trim();
+    if (name) send(`/categories/${category.id}`, "PUT", { name });
+  };
+  makeButton(actions, "Save", "save", save);
+  makeButton(actions, "Cancel", "rename", () => showRow(row, category));
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") save();
+    if (event.key === "Escape") showRow(row, category);
+  });
+  input.focus();
+}
+
+// Delete box under the table
+function askDelete(category) {
+  deleteBox.textContent = "";
+  make("h3", deleteBox, t("Delete {name}?", { name: t(category.name) }));
+  make("p", deleteBox, t("Its {count} products will stay, without a category.",
+    { count: category.products_count }));
+  makeButton(deleteBox, "Delete category", "confirm-delete",
+    () => send(`/categories/${category.id}`, "DELETE"));
+  const keep = makeButton(deleteBox, "Keep it", "keep",
+    () => { deleteBox.hidden = true; });
+  deleteBox.hidden = false;
+  keep.focus();
 }
 
 // Send a change to the server
 async function send(path, method, body) {
-  message.textContent = t("Saving…");
+  showMessage(t("Saving…"));
   try {
     await api(path, { method, body });
     await loadCategories();
-    message.textContent = t("Done!");
+    showMessage(t("Done!"));
   } catch (error) {
-    message.textContent = error.message;
+    showMessage(error.message);
   }
 }
 
-// Add button
 $("#category-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  send("/categories", "POST", { name: $("#category-name").value });
+  send("/categories", "POST", { name: $("#category-name").value.trim() });
+  event.target.reset();
 });
 
 loadCategories();
