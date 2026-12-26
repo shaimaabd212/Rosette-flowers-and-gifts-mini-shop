@@ -24,7 +24,7 @@ function productCard(product) {
 
   const name = document.createElement("h2");
   name.className = "product-card__name";
-  name.textContent = product.name;
+  name.textContent = t(product.name);
 
   const category = document.createElement("span");
   category.className = "product-card__category";
