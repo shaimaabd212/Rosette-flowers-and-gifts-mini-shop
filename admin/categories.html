@@ -27,9 +27,10 @@
   <main class="container">
     <h1 data-i18n>Categories</h1>
     <form id="category-form" class="inline-form">
-      <input id="category-name" placeholder="New category name" aria-label="Category name" required>
-      <button type="submit" class="btn">Add</button>
-    </form>
+  <input id="category-name" placeholder="New category name" data-i18n-placeholder="New category name"
+         aria-label="Category name" data-i18n-label="Category name" required>
+  <button type="submit" class="btn" data-i18n>Add</button>
+</form>
     <small data-error-for="name"></small>
     <table id="categories-table" class="table"></table>
     <p id="message" hidden></p>
