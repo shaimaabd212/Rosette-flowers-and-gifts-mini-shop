@@ -28,7 +28,7 @@ function productCard(product) {
 
   const category = document.createElement("span");
   category.className = "product-card__category";
-  category.textContent = product.category?.name ?? "";
+ category.textContent = t(product.category?.name ?? "");
 
   const price = document.createElement("strong");
   price.className = "product-card__price";
@@ -103,7 +103,7 @@ async function loadCategories() {
     categories.forEach((category) => {
       const option = document.createElement("option");
       option.value = category.slug;
-      option.textContent = category.name;
+      option.textContent = t(category.name);
       $("#category").append(option);
     });
   } catch {
