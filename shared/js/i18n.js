@@ -185,6 +185,12 @@ const AR = {
   "Image URL": "رابط الصورة",
   "Save": "حفظ",
 
+
+    "New name:": "الاسم الجديد:",
+  "No categories yet.": "لا توجد تصنيفات بعد.",
+  "Saving…": "جارٍ الحفظ…",
+  "Done!": "تم!",
+
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
