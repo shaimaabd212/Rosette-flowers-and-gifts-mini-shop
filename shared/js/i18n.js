@@ -168,6 +168,22 @@ const AR = {
   "Paintings": "لوحات",
   "Chocolate with dried fruit": "شوكولاتة بالفواكه المجففة",
 
+    "Admin · Orders": "الإدارة · الطلبات",
+  "All statuses": "كل الحالات",
+  "Items": "العناصر",
+  "Unknown": "غير معروف",
+  "No orders found.": "لا توجد طلبات.",
+  "Admin · Categories": "الإدارة · التصنيفات",
+  "New category name": "اسم التصنيف الجديد",
+  "Category name": "اسم التصنيف",
+  "Add": "إضافة",
+  "Admin · Product": "الإدارة · المنتج",
+  "← Back to products": "→ العودة إلى المنتجات",
+  "New product": "منتج جديد",
+  "Edit product": "تعديل المنتج",
+  "Description": "الوصف",
+  "Image URL": "رابط الصورة",
+  "Save": "حفظ",
 
 };
 
