@@ -135,6 +135,40 @@ const AR = {
   // Admin: demo account
   "Demo account": "حساب تجريبي",
   "Fill it in": "املأ الحقول",
+  // Admin: products
+  "Admin · Products": "الإدارة · المنتجات",
+  "+ New product": "+ منتج جديد",
+  "Image": "الصورة",
+  "Price": "السعر",
+  "Stock": "المخزون",
+  "Actions": "الإجراءات",
+  "Edit": "تعديل",
+  "Delete": "حذف",
+  "Delete {name}?": "حذف {name}؟",
+  "None": "بدون",
+  "No products found.": "لا توجد منتجات.",
+
+  // Category names
+  "Bouquet": "باقة",
+  "Gift Boxes": "علب هدايا",
+  "Greeting Cards": "بطاقات تهنئة",
+  "Wall frames": "إطارات حائط",
+  "Chocolate": "شوكولاتة",
+
+  // Product names (must match exactly, capitals too)
+  "Rose Bouquet": "باقة ورد",
+  "Lilies bouquet": "باقة زنابق",
+  "Thanksgiving card": "بطاقة شكر",
+  "Birthday card": "بطاقة عيد ميلاد",
+  "Cactus": "صبار",
+  "Gift box for your lover": "علبة هدية لمن تحب",
+  "Birthday box": "علبة عيد ميلاد",
+  "Self Portrait": "بورتريه شخصي",
+  "Antique Quadro": "لوحة عتيقة",
+  "Paintings": "لوحات",
+  "Chocolate with dried fruit": "شوكولاتة بالفواكه المجففة",
+
+
 };
 
 /** "ar" or "en". The choice is remembered in this browser. */
